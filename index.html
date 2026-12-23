@@ -415,24 +415,29 @@
       }
       document.getElementById("diagTitle").textContent = "Diagnóstico dinámico de 5 líneas para «" + state.name + "»";
       const feelingLine = state.scores.length === 0
-        ? "Lo que sientes ahora mismo: curiosidad expectante antes de responder las situaciones clave sobre «" + state.name + "»."
+        ? "Validación psicológica inicial: tu curiosidad por explorar lo que sientes hacia «" + state.name + "» es un primer paso sano de autoconocimiento."
         : avg >= 86
-        ? "Lo que sientes ahora mismo: dependencia emocional intensa y necesidad urgente de atención constante de «" + state.name + "»."
+        ? "Validación empática: sientes una fuerte necesidad de atención y temor a la distancia con «" + state.name + "»; es humano sentirlo, pero tu paz interior te pertenece."
         : avg >= 70
-        ? "Lo que sientes ahora mismo: obsesión extrema, adrenalina y fijación mental incesante alrededor de «" + state.name + "»."
+        ? "Validación empática: experimentas hipervigilancia y rumiación mental con «" + state.name + "»; tu mente busca certezas para calmar la incertidumbre."
         : avg >= 53
-        ? "Lo que sientes ahora mismo: obsesión activa e inquietud dulce cada vez que «" + state.name + "» aparece en tu radar."
+        ? "Validación empática: sientes atracción intensa e inquietud afectiva; es importante equilibrar esa energía con tus propios espacios y descanso."
         : avg >= 36
-        ? "Lo que sientes ahora mismo: amor genuino, ternura luminosa e ilusión sincera hacia «" + state.name + "»."
+        ? "Validación empática: sientes ternura, ilusión cálida y aprecio genuino hacia «" + state.name + "», conectando desde un afecto sano y consciente."
         : avg >= 19
-        ? "Lo que sientes ahora mismo: simpatía ligera y comodidad cordial sin ataduras respecto a «" + state.name + "»."
-        : "Lo que sientes ahora mismo: saturación, fastidio inmediato y deseo claro de mantener distancia frente a «" + state.name + "».";
+        ? "Validación empática: experimentas simpatía tranquila, respeto y ligereza emocional con «" + state.name + "», sin presiones ni ataduras."
+        : "Validación empática: sientes saturación o necesidad clara de distancia frente a «" + state.name + "»; escuchar esa incomodidad protege tu bienestar.";
+      const adviceLine = avg >= 70
+        ? "Consejo psicológico práctico: haz una pausa consciente de 15 minutos antes de actuar por impulso, distingue hechos de suposiciones y prioriza tu autocuidado."
+        : avg >= 36
+        ? "Consejo psicológico práctico: cultiva una comunicación abierta, honesta y recíproca con «" + state.name + "», manteniendo límites amables y tu autonomía."
+        : "Consejo psicológico práctico: respeta tu propio ritmo emocional, pon límites claros si necesitas espacio y dialoga desde la autenticidad sin forzarte.";
       const lines = [
-        "Índice global registrado de " + avg + "/100 bajo la categoría «" + tier + "» para «" + state.name + "».",
+        "Lectura psicológica (" + avg + "/100 · Nivel «" + tier + "» sobre «" + state.name + "») tras evaluar " + state.scores.length + " de " + state.total + " situaciones.",
         feelingLine,
-        "Se han evaluado " + state.scores.length + " de " + state.total + " escenarios personalizados en estética negro profundo y color de acento.",
-        "El contraste entre tus respuestas medidas e intensas define el equilibrio real de vuestra dinámica actual.",
-        "Conclusión final: mantén tu autenticidad y utiliza este mapa emocional como brújula en vuestro próximo encuentro."
+        "Estilo de apego y regulación: observa cómo alternas entre respuestas serenas e intensas para comprender tus detonantes emocionales reales.",
+        "Comunicación consciente: expresar lo que sientes con calma y sin exigir respuestas inmediatas reduce la ansiedad y fortalece tu seguridad personal.",
+        adviceLine
       ];
       document.getElementById("diagLines").innerHTML = lines.map(l => "<li>" + l + "</li>").join("");
     }
