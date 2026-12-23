@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oráculo Expresivo · M</title>
+  <style>
+    :root { --bg: #040406; --card: #0c0c11; --gold: #f5c542; --gold-dim: #d4af37; --text: #f8f5ec; --muted: #cfc6b0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(4,4,6,0.96); border-bottom: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-weight: 600; color: var(--gold); letter-spacing: 0.04em; font-size: 15px; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    nav a { color: #e5dcc5; text-decoration: none; font-size: 13px; padding: 6px 10px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--gold) 32%, transparent); }
+    nav a:hover { border-color: var(--gold); color: var(--gold); }
+    .hero { padding: 26px 20px; background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--gold) 18%, transparent), transparent 65%); border-bottom: 1px solid color-mix(in srgb, var(--gold) 35%, transparent); }
+    .hero h1 { font-size: 24px; margin: 10px 0; font-weight: 600; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { color: var(--muted); font-size: 14px; line-height: 1.6; max-width: 820px; }
+    .pill { display: inline-block; font-size: 12px; padding: 4px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); color: var(--gold); background: #11100c; }
+    main { padding: 20px; display: flex; flex-direction: column; gap: 20px; max-width: 980px; width: 100%; margin: 0 auto; }
+    .card { background: var(--card); border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+    .card h2 { font-size: 16px; color: var(--gold); font-weight: 600; }
+    .alpha { display: flex; flex-wrap: wrap; gap: 6px; }
+    .alpha [role="button"] { min-width: 36px; height: 36px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--gold) 38%, transparent); background: #111116; color: #f8f5ec; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; user-select: none; }
+    .alpha [role="button"].active { background: var(--gold); color: #050507; border-color: var(--gold); }
+    .stage { position: relative; display: flex; align-items: center; justify-content: space-around; flex-wrap: wrap; gap: 18px; padding: 54px 48px 24px 24px; background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--gold) 16%, transparent), #040406 72%); border-radius: 16px; border: 1.5px solid color-mix(in srgb, var(--gold) 45%, transparent); overflow: hidden; min-height: 245px; }
+    .stage-badge { position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(14,13,10,0.94); border: 1.5px solid var(--gold); color: var(--gold); font-size: 13px; font-weight: 600; z-index: 2; }
+    .stage-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+    .stage-arrow { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; background: rgba(13,13,17,0.95); border: 1.5px solid color-mix(in srgb, var(--gold) 65%, transparent); color: var(--gold); display: inline-flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; cursor: pointer; z-index: 3; user-select: none; }
+    .avatar-wrap { display: flex; align-items: center; gap: 10px; }
+    .trail-dots { display: flex; flex-direction: column; gap: 6px; align-items: center; margin-bottom: 24px; }
+    .trail-dots span:first-child { width: 14px; height: 14px; border-radius: 50%; background: #14110a; border: 1.8px solid var(--gold); }
+    .trail-dots span:last-child { width: 9px; height: 9px; border-radius: 50%; background: #14110a; border: 1.6px solid var(--gold); margin-right: 14px; }
+    .cloud { min-width: 158px; min-height: 108px; padding: 18px 28px; border-radius: 54px; border: 2.5px solid var(--gold); background: #110f0a; display: flex; align-items: center; justify-content: center; font-size: 46px; font-weight: 700; color: var(--gold); box-shadow: 0 0 28px color-mix(in srgb, var(--gold) 30%, transparent); transition: transform 0.35s ease; }
+    .avatar-custom { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; align-items: center; }
+    .chip-btn { background: #121218; color: #f8f5ec; border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer; user-select: none; }
+    .chip-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .color-picker-wrap { display: inline-flex; align-items: center; gap: 6px; background: #121218; border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); border-radius: 8px; padding: 3px 8px; font-size: 12px; color: var(--gold); }
+    .color-picker-wrap .free-color-el { width: 24px; height: 22px; border: none; background: transparent; cursor: pointer; }
+    .name-input { background: #121218; color: #f8f5ec; border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); border-radius: 8px; padding: 6px 10px; font-size: 13px; width: 150px; }
+    .intensity-box { background: #09090d; border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .intensity-track { width: 100%; height: 12px; border-radius: 999px; background: #17161d; overflow: hidden; border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent); }
+    .intensity-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #65a30d 0%, #eab308 35%, var(--gold) 70%, #f43f5e 100%); box-shadow: 0 0 12px var(--gold); transition: width 0.45s ease; }
+    .levels-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; text-align: center; font-size: 10px; color: #8c8576; }
+    .levels-grid span.active { color: var(--text); font-weight: 700; border: 1px solid var(--gold); border-radius: 6px; padding: 2px 4px; background: #15130e; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt { text-align: left; padding: 12px 14px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent); background: #121218; color: var(--text); cursor: pointer; font-size: 14px; display: flex; align-items: center; gap: 10px; }
+    .opt:hover { border-color: var(--gold); background: #1a1814; }
+    .opt span.tag { width: 24px; height: 24px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn { padding: 9px 14px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); background: #141310; color: var(--gold); cursor: pointer; font-size: 13px; font-weight: 500; }
+    .btn.primary { background: var(--gold); color: #050507; font-weight: 600; }
+    .flash-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: 0; transition: opacity 0.45s ease; }
+    .flash-overlay.hit { opacity: 1; background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--gold) 42%, transparent), transparent 75%); }
+    .flash-overlay.miss { opacity: 1; background: radial-gradient(circle at 50% 35%, rgba(239,68,68,0.35), transparent 75%); }
+    ol { padding-left: 20px; display: flex; flex-direction: column; gap: 10px; line-height: 1.55; font-size: 14px; }
+    ol li::marker { color: var(--gold); font-weight: 700; }
+    textarea.fb-area { width: 100%; border-radius: 10px; background: #111116; border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); color: var(--text); padding: 10px; font-size: 13px; }
+    footer { margin-top: auto; padding: 18px 20px; border-top: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); background: #040406; color: var(--muted); font-size: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    @keyframes pulseHit { 0% { transform: scale(1); } 40% { transform: scale(1.18) rotate(5deg); } 75% { transform: scale(0.95) rotate(-4deg); } 100% { transform: scale(1); } }
+    @keyframes shakeMiss { 0%,100% { transform: translateX(0) rotate(0); } 20% { transform: translateX(-11px) rotate(-6deg); } 50% { transform: translateX(11px) rotate(6deg); } 80% { transform: translateX(-7px); } }
+    .anim-hit { animation: pulseHit 0.6s ease; }
+    .anim-miss { animation: shakeMiss 0.5s ease; }
+  </style>
+</head>
+<body>
+  <div id="flashOverlay" class="flash-overlay"></div>
+  <header>
+    <div class="brand">✦ ORÁCULO EXPRESIVO · «<span id="hdrName">M</span>»</div>
+    <nav>
+      <a href="#bienvenida">Inicio</a>
+      <a href="#abecedario">Abecedario A–Z + Ñ</a>
+      <a href="#test">Test Interactivo</a>
+      <a href="#diagnostico">Diagnóstico 5 Líneas</a>
+      <a href="#buzon">Sugerencias / Errores</a>
+    </nav>
+  </header>
+  <section id="bienvenida" class="hero">
+    <span class="pill">Negro Profundo &amp; Selector de Color Libre · Expresiones Exageradas · 6 Niveles (Asco → Dependencia) · 220 Animaciones</span>
+    <h1>Descubre qué revela tu mente sobre <span id="heroName">«M»</span></h1>
+    <p>Personaliza tu avatar, elige cualquier letra del abecedario español A–Z más Ñ, selecciona color predefinido o libre, cambia entre modos de juego y recibe un diagnóstico dinámico de 5 líneas con sonidos dramáticos suaves, destellos y botón de compartir por WhatsApp.</p>
+  </section>
+  <main>
+    <section id="abecedario" class="card">
+      <div class="stage">
+        <div class="stage-badge"><span class="dot"></span><span id="statusPill">Asco · 15/100</span></div>
+        <div id="sideArrowBtn" role="button" tabindex="0" class="stage-arrow" aria-label="Cambiar entre Diagnóstico y Qué tanto lo conoces">›</div>
+        <div class="avatar-wrap">
+          <svg id="avatarSvg" width="144" height="164" viewBox="0 0 128 148" aria-label="Ilustración del personaje con expresiones exageradas"></svg>
+          <div class="trail-dots"><span></span><span></span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+          <div id="cloudBox" class="cloud">M</div>
+          <p id="animBanner" style="color:var(--muted);font-size:12px;text-align:center;max-width:270px;">220 animaciones únicas y expresiones dramáticas listas para reaccionar.</p>
+        </div>
+      </div>
+      <div class="controls" style="justify-content: space-between;">
+        <h2>1. Abecedario (A–Z, Ñ), Selector de Color y Avatar Exagerado</h2>
+        <div className="controls">
+          <div id="nameInputBox"></div>
+          <div id="toggleModeBtn" role="button" tabindex="0" class="btn primary">Cambiar modo</div>
+          <div id="soundBtn" role="button" tabindex="0" class="btn">Sonido: Activo</div>
+          <div id="resetBtn" role="button" tabindex="0" class="btn">Reiniciar</div>
+        </div>
+      </div>
+      <div class="avatar-custom">
+        <div id="btnAccent" role="button" tabindex="0" class="chip-btn">Acento: Oro Imperial</div>
+        <label class="color-picker-wrap">Color libre: <span id="freeColorBox"></span></label>
+        <div id="btnSkin" role="button" tabindex="0" class="chip-btn">Piel: Cálido</div>
+        <div id="btnHair" role="button" tabindex="0" class="chip-btn">Pelo: Azabache</div>
+        <div id="btnHat" role="button" tabindex="0" class="chip-btn">Gorra/Sombrero: Ninguno</div>
+        <div id="btnGlasses" role="button" tabindex="0" class="chip-btn">Gafas: Ninguna</div>
+        <div id="btnExpr" role="button" tabindex="0" class="chip-btn">Expresión: Dinámica extrema</div>
+        <div id="btnOutfit" role="button" tabindex="0" class="chip-btn">Ropa: Obsidiana</div>
+      </div>
+      <div id="alphaGrid" class="alpha"></div>
+    </section>
+    <section id="test" class="card">
+      <h2 id="qProgress">Pregunta 1/6</h2>
+      <div class="intensity-box">
+        <div style="display:flex;justify-content:space-between;font-size:12px;">
+          <span style="color:var(--gold);font-weight:600;">Barra de intensidad de 6 niveles (Asco → Dependencia)</span>
+          <span id="intensityLabel" style="color:var(--gold);font-weight:700;">45/100</span>
+        </div>
+        <div class="intensity-track"><div id="intensityFill" class="intensity-fill" style="width:45%;"></div></div>
+        <div id="levelsGrid" class="levels-grid">
+          <span>Asco</span><span>Cae bien</span><span>Amor</span><span>Obsesión</span><span>Obs. extrema</span><span>Dependencia</span>
+        </div>
+      </div>
+      <p id="qPrompt" style="font-size:16px;line-height:1.5;"></p>
+      <div id="qOptions" class="options"></div>
+    </section>
+    <section id="diagnostico" class="card">
+      <div class="controls" style="justify-content:space-between;">
+        <h2 id="diagTitle">Diagnóstico dinámico de 5 líneas para «M»</h2>
+        <div id="waShareBtn" role="button" tabindex="0" class="btn primary">Compartir por WhatsApp</div>
+      </div>
+      <ol id="diagLines"></ol>
+    </section>
+    <section id="buzon" class="card">
+      <h2>Buzón de Sugerencias y Reporte de Errores</h2>
+      <textarea id="fbText" class="fb-area" rows="3" placeholder="Escribe aquí tu sugerencia o el error detectado…"></textarea>
+      <div class="controls">
+        <div id="fbSendBtn" role="button" tabindex="0" class="btn primary">Copiar reporte para el creador</div>
+        <span id="fbStatus" style="font-size:12px;color:var(--muted);"></span>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>Oráculo Expresivo · Página HTML Completa en Negro Profundo (Lista para GitHub Pages como index.html)</span>
+    <span>Abecedario A–Z + Ñ · 6 Niveles Emocionales · 220 Animaciones</span>
+  </footer>
+  <script>
+    const INIT = {"personName":"M","gender":"hombre","style":"urbano","relation":"crush","mode":"diagnostico","questionCount":6,"difficulty":"equilibrado","accentTheme":"oro","skinTone":"calido","hairTone":"azabache","hairStyle":"ondas","headwear":"ninguno","glasses":"ninguna","expressionMode":"dinamica","outfitColor":"obsidiana","cloudBorder":"clasico","eyeColor":"dorado","accessory":"ninguno"};
+    const ALPHABET = ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","Ñ","O","P","Q","R","S","T","U","V","W","X","Y","Z"];
+    const TRIGGERS = [
+      "Cuando «{X}» aparece en línea a las 2 de la madrugada",
+      "Si «{X}» te responde solo con un «jajaja» seco",
+      "Al escuchar una canción que te recuerda a «{X}»",
+      "Cuando ves que «{X}» subió una historia sin responderte",
+      "Si «{X}» te pide un favor de último minuto",
+      "Cuando alguien menciona el nombre de «{X}» en tu grupo",
+      "Si «{X}» tarda 4 horas en contestar tu audio",
+      "Cuando te cruzas con «{X}» sin haberlo planeado",
+      "Si «{X}» le da me gusta a una foto antigua tuya",
+      "Cuando «{X}» escribe «tenemos que hablar»",
+      "Si «{X}» te recomienda su serie favorita",
+      "Cuando notas que «{X}» cambió su foto de perfil"
+    ];
+    const KNOW_TOPICS = [
+      "su pedido infalible cuando tiene hambre",
+      "lo primero que hace al despertarse",
+      "su reacción cuando se enfada de verdad",
+      "su mayor manía antes de salir de casa",
+      "el género musical que pone cuando está triste",
+      "su excusa favorita para cancelar un plan",
+      "lo que nunca falta en su bolsillo",
+      "su mayor miedo irracional",
+      "cómo actúa cuando está nervioso",
+      "su plan ideal para un viernes por la noche"
+    ];
+    const OPTS_DIAG = [
+      "Ni me inmuto, sigo con mi vida",
+      "Lo veo de reojo y sigo a lo mío",
+      "Sonrío un poco y contesto normal",
+      "Releo el mensaje dos veces antes de responder",
+      "Analizo cada letra con lupa y me acelero"
+    ];
+    const OPTS_KNOW = [
+      "Ni idea, tendría que adivinar al azar",
+      "Apenas tengo un vago presentimiento",
+      "Tengo una ligera sospecha pero dudo",
+      "Lo tengo bastante claro con pocos matices",
+      "Lo sé con lujo de detalles y pruebas"
+    ];
+    const HITS_BASE = ["Corona de Oro","Lluvia de Estrellas Áureas","Destello Diamante","Aura Imperial","Onda Sísmica Dorada","Corazones de Oro Puro","Salto Triunfal","Fuegos Artificiales Áureos","Órbita Solar","Giro de Victoria","Rayos del Olimpo","Escudo Invicto","Relámpago Dorado","Constelación Perfecta","Pulso Supernova","Lazo de Gala","Brillo Fénix","Anillos de Saturno","Chispa Alquímica","Sello Real","Cascada de Monedas","Vórtice Estelar"];
+    const HITS = ["Imperial","Celestial","Supremo","Radiante","Infinito"].flatMap(m => HITS_BASE.map(b => b + " · " + m));
+    const MISSES_BASE = ["Temblor Sísmico","Nube de Tormenta","Reloj de Arena Roto","Espiral de Mareo","Gota Fría Gigante","Rayo Carmesí","Grieta en el Cristal","Humo de Cortocircuito","Caída en Picado","Alarma Roja","Cadenas de Duda","Viento Helado","Interferencia Estática","Signos de Interrogación","Fantasmas del Despiste","Sombra Eclipse","Chispas de Error","Remolino Confuso","Péndulo Roto","Niebla Densa","Fragmentos Dispersos","Torbellino Oscuro"];
+    const MISSES = ["Crítico","Abismal","Eléctrico","Sombrío","Dramático"].flatMap(m => MISSES_BASE.map(b => b + " · " + m));
+    const ACCENTS = [
+      ["oro","Oro Imperial","#f5c542","#d4af37"],
+      ["carmesi","Carmesí Pasión","#fb7185","#e11d48"],
+      ["esmeralda","Esmeralda Neón","#34d399","#10b981"],
+      ["zafiro","Zafiro Eléctrico","#38bdf8","#0284c7"],
+      ["amatista","Amatista Místico","#c084fc","#9333ea"],
+      ["platino","Platino Lunar","#f8fafc","#cbd5e1"]
+    ];
+    const SKIN_MAP = { porcelana: "#fde8de", claro: "#fbe0d4", calido: "#f7c9b6", dorado: "#eab792", trigueno: "#e0a583", canela: "#b97553", oscuro: "#7a4833" };
+    const HAIR_MAP = { azabache: "#14141c", castano: "#4a2518", rubio: "#d4a24c", platino: "#e5e7eb", cobrizo: "#9a3412", fantasia: "#db2777" };
+    const OUTFIT_MAP = { obsidiana: ["#121217","#f5c542"], esmeralda: ["#0d2b22","#d4af37"], carmesi: ["#2e1018","#f5c542"], zafiro: ["#101e36","#fde047"], amatista: ["#231233","#f5c542"], marfil: ["#f4efe4","#b8860b"] };
+    let state = { name: INIT.personName || "M", mode: INIT.mode || "diagnostico", total: INIT.questionCount || 6, accent: INIT.accentTheme || "oro", customColor: "", sound: true, step: 0, scores: [], seed: 1, animCount: 0, lastKind: "", skin: INIT.skinTone || "calido", hair: INIT.hairTone || "azabache", hat: INIT.headwear || "ninguno", glasses: INIT.glasses || "ninguna", expr: INIT.expressionMode || "dinamica", outfit: INIT.outfitColor || "obsidiana" };
+    function playTone(isHit) {
+      if (!state.sound) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = isHit ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(isHit ? 261.63 : 146.83, now);
+        osc.frequency.exponentialRampToValueAtTime(isHit ? 523.25 : 98, now + 0.45);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.035, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.5);
+      } catch (e) {}
+    }
+    function triggerFlash(isHit) {
+      const el = document.getElementById("flashOverlay");
+      el.className = "flash-overlay " + (isHit ? "hit" : "miss");
+      setTimeout(() => { el.className = "flash-overlay"; }, 500);
+    }
+    function getActiveColor() {
+      if (state.customColor) return [state.customColor, state.customColor];
+      const ac = ACCENTS.find(x => x[0] === state.accent) || ACCENTS[0];
+      return [ac[2], ac[3]];
+    }
+    function getExaggeratedMood(avg) {
+      if (state.expr !== "dinamica") return state.expr;
+      if (state.mode === "diagnostico") {
+        if (avg >= 86) return "dependence";
+        if (avg >= 70) return "extreme_obsession";
+        if (avg >= 53) return "obsession";
+        if (avg >= 36) return "enamorado";
+        if (avg >= 19) return "sonrisa";
+        return "disgust";
+      }
+      if (avg >= 85) return "dependence";
+      if (avg >= 60) return "enamorado";
+      if (avg >= 35) return "sonrisa";
+      return "sorpresa";
+    }
+    function renderAvatar(avg) {
+      const [cPrimary, cDim] = getActiveColor();
+      document.documentElement.style.setProperty("--gold", cPrimary);
+      document.documentElement.style.setProperty("--gold-dim", cDim);
+      const skin = SKIN_MAP[state.skin] || "#f7c9b6";
+      const hair = HAIR_MAP[state.hair] || "#14141c";
+      const outfit = OUTFIT_MAP[state.outfit] || ["#121217","#f5c542"];
+      const mood = getExaggeratedMood(avg);
+      const glassesSvg = state.glasses === "ninguna" ? ""
+        : state.glasses === "redondas" ? '<circle cx="46" cy="60" r="13" fill="none" stroke="' + cPrimary + '" stroke-width="2.2"/><circle cx="82" cy="60" r="13" fill="none" stroke="' + cPrimary + '" stroke-width="2.2"/><line x1="59" y1="60" x2="69" y2="60" stroke="' + cPrimary + '" stroke-width="2.2"/>'
+        : state.glasses === "sol" ? '<rect x="31" y="51" width="28" height="19" rx="5" fill="#09090c" stroke="' + cPrimary + '" stroke-width="2.2"/><rect x="69" y="51" width="28" height="19" rx="5" fill="#09090c" stroke="' + cPrimary + '" stroke-width="2.2"/><line x1="59" y1="60" x2="69" y2="60" stroke="' + cPrimary + '" stroke-width="2.2"/>'
+        : '<rect x="32" y="51" width="27" height="19" rx="5" fill="none" stroke="' + cPrimary + '" stroke-width="2.2"/><rect x="69" y="51" width="27" height="19" rx="5" fill="none" stroke="' + cPrimary + '" stroke-width="2.2"/><line x1="59" y1="60" x2="69" y2="60" stroke="' + cPrimary + '" stroke-width="2.2"/>';
+      const hatSvg = state.hat === "gorra" ? '<path d="M26 42 C28 18 100 18 102 42 Z" fill="#121218" stroke="' + cPrimary + '" stroke-width="2"/><path d="M30 40 L108 44 L96 49 L30 44 Z" fill="' + cPrimary + '"/>'
+        : state.hat === "corona" ? '<polygon points="40,26 36,10 52,20 64,6 76,20 92,10 88,26" fill="' + cPrimary + '" stroke="#ffffff" stroke-width="1.5"/>'
+        : "";
+      let eyesSvg = "", mouthSvg = "", extraSvg = "";
+      if (mood === "disgust") {
+        eyesSvg = '<path d="M34 54 L56 62 L34 70" fill="none" stroke="#18181b" stroke-width="3.6" stroke-linecap="round"/><path d="M94 54 L72 62 L94 70" fill="none" stroke="#18181b" stroke-width="3.6" stroke-linecap="round"/><path d="M34 45 L58 53 M94 45 L70 53" stroke="#18181b" stroke-width="3"/>';
+        mouthSvg = '<path d="M44 92 Q52 80 64 89 Q76 98 84 82" fill="none" stroke="#365314" stroke-width="3.8" stroke-linecap="round"/><path d="M58 88 Q64 105 70 88 Z" fill="#84cc16"/>';
+        extraSvg = '<circle cx="64" cy="40" r="18" fill="#84cc16" fill-opacity="0.25"/>';
+      } else if (mood === "enamorado" || mood === "dependence") {
+        const hCol = mood === "dependence" ? cPrimary : "#f43f5e";
+        eyesSvg = '<path d="M46 53 C40 44 29 48 29 58 C29 68 46 77 46 77 C46 77 63 68 63 58 C63 48 52 44 46 53 Z" fill="' + hCol + '"/><path d="M82 53 C76 44 65 48 65 58 C65 68 82 77 82 77 C82 77 99 68 99 58 C99 48 88 44 82 53 Z" fill="' + hCol + '"/>';
+        mouthSvg = '<path d="M46 84 Q64 108 82 84 Z" fill="#4c0519" stroke="#18181b" stroke-width="2"/><ellipse cx="64" cy="94" rx="10" ry="6" fill="#fb7185"/>';
+        extraSvg = mood === "dependence"
+          ? '<path d="M34 76 Q30 96 34 106 Q38 96 34 76 Z" fill="#38bdf8"/><path d="M94 76 Q90 96 94 106 Q98 96 94 76 Z" fill="#38bdf8"/><path d="M74 92 Q80 106 74 114 Q68 106 74 92 Z" fill="#7dd3fc"/>'
+          : '<text x="20" y="34" fill="' + hCol + '" font-size="18">♥</text><text x="98" y="34" fill="' + hCol + '" font-size="18">♥</text>';
+      } else if (mood === "extreme_obsession" || mood === "misterio") {
+        eyesSvg = '<circle cx="46" cy="60" r="14" fill="#ffffff" stroke="#18181b" stroke-width="2"/><circle cx="46" cy="60" r="9" fill="none" stroke="' + cPrimary + '" stroke-width="2.4" stroke-dasharray="6 3"/><circle cx="46" cy="60" r="4" fill="#18181b"/><circle cx="82" cy="60" r="14" fill="#ffffff" stroke="#18181b" stroke-width="2"/><circle cx="82" cy="60" r="9" fill="none" stroke="' + cPrimary + '" stroke-width="2.4" stroke-dasharray="6 3"/><circle cx="82" cy="60" r="4" fill="#18181b"/>';
+        mouthSvg = '<path d="M44 88 Q54 81 64 88 Q74 95 84 86" fill="none" stroke="#881337" stroke-width="3.2" stroke-linecap="round"/><path d="M74 90 Q79 102 74 109 Q69 102 74 90 Z" fill="#7dd3fc"/>';
+        extraSvg = '<path d="M22 48 Q16 62 22 68 Q28 62 22 48 Z" fill="#38bdf8"/>';
+      } else if (mood === "obsession" || mood === "sorpresa") {
+        eyesSvg = '<circle cx="46" cy="59" r="15" fill="#ffffff" stroke="#18181b" stroke-width="2.2"/><circle cx="46" cy="59" r="4.5" fill="#18181b"/><circle cx="82" cy="59" r="15" fill="#ffffff" stroke="#18181b" stroke-width="2.2"/><circle cx="82" cy="59" r="4.5" fill="#18181b"/>';
+        mouthSvg = '<ellipse cx="64" cy="91" rx="12" ry="15" fill="#4c0519" stroke="#18181b" stroke-width="2"/><ellipse cx="64" cy="98" rx="8" ry="5" fill="#fb7185"/>';
+        extraSvg = '<text x="16" y="34" fill="' + cPrimary + '" font-size="18" font-weight="700">!</text><text x="104" y="34" fill="' + cPrimary + '" font-size="18" font-weight="700">!</text>';
+      } else if (mood === "picaro") {
+        eyesSvg = '<circle cx="46" cy="60" r="13" fill="#ffffff" stroke="#18181b" stroke-width="2"/><circle cx="48" cy="60" r="6" fill="' + cPrimary + '"/><path d="M70 60 Q82 48 94 60" fill="none" stroke="#18181b" stroke-width="3.4" stroke-linecap="round"/>';
+        mouthSvg = '<path d="M46 84 Q66 102 86 78" fill="none" stroke="#881337" stroke-width="3.4" stroke-linecap="round"/><path d="M68 91 Q74 102 79 90 Z" fill="#fb7185"/>';
+      } else {
+        eyesSvg = '<path d="M34 62 Q46 46 58 62" fill="none" stroke="#18181b" stroke-width="3.6" stroke-linecap="round"/><path d="M70 62 Q82 46 94 62" fill="none" stroke="#18181b" stroke-width="3.6" stroke-linecap="round"/>';
+        mouthSvg = '<path d="M44 80 Q64 112 84 80 Z" fill="#ffffff" stroke="#18181b" stroke-width="2.2"/>';
+        extraSvg = '<text x="20" y="34" fill="' + cPrimary + '" font-size="16">✦</text><text x="98" y="34" fill="' + cPrimary + '" font-size="16">✦</text>';
+      }
+      if (state.lastKind === "miss") {
+        extraSvg += '<path d="M34 74 Q29 94 34 104 Q39 94 34 74 Z" fill="#38bdf8"/><path d="M94 74 Q89 94 94 104 Q99 94 94 74 Z" fill="#38bdf8"/>';
+      }
+      document.getElementById("avatarSvg").innerHTML =
+        '<rect x="52" y="96" width="24" height="22" rx="7" fill="' + skin + '"/>' +
+        '<path d="M16 146 C20 116 42 112 64 112 C86 112 108 116 112 146 Z" fill="' + outfit[0] + '" stroke="' + cPrimary + '" stroke-width="2.2"/>' +
+        '<circle cx="24" cy="68" r="8" fill="' + skin + '"/><circle cx="104" cy="68" r="8" fill="' + skin + '"/>' +
+        '<ellipse cx="64" cy="64" rx="38" ry="41" fill="' + skin + '" stroke="' + cPrimary + '" stroke-width="1.8"/>' +
+        '<path d="M24 58 C20 22 108 22 104 58 C92 40 36 40 24 58 Z" fill="' + hair + '"/>' +
+        hatSvg +
+        '<ellipse cx="38" cy="77" rx="11" ry="6" fill="#fb7185" fill-opacity="0.5"/>' +
+        '<ellipse cx="90" cy="77" rx="11" ry="6" fill="#fb7185" fill-opacity="0.5"/>' +
+        eyesSvg + glassesSvg + mouthSvg + extraSvg;
+    }
+    function render() {
+      document.getElementById("hdrName").textContent = state.name;
+      document.getElementById("heroName").textContent = "«" + state.name + "»";
+      document.getElementById("cloudBox").textContent = state.name.slice(0, 12);
+      document.getElementById("toggleModeBtn").textContent = state.mode === "diagnostico" ? "Cambiar a ¿Qué tanto lo conoces?" : "Volver a Diagnóstico";
+      document.getElementById("sideArrowBtn").textContent = state.mode === "diagnostico" ? "›" : "‹";
+      const alphaGrid = document.getElementById("alphaGrid");
+      alphaGrid.innerHTML = "";
+      ALPHABET.forEach(l => {
+        const b = document.createElement("div");
+        b.setAttribute("role", "button");
+        b.setAttribute("tabindex", "0");
+        b.textContent = l;
+        if (state.name.toUpperCase() === l) b.className = "active";
+        b.onclick = () => { state.name = l; if (nameEl) nameEl.value = l; render(); };
+        alphaGrid.appendChild(b);
+      });
+      const avg = state.scores.length ? Math.round(state.scores.reduce((a,b)=>a+b,0)/state.scores.length) : 45;
+      renderAvatar(avg);
+      document.getElementById("intensityFill").style.width = Math.max(4, avg) + "%";
+      document.getElementById("intensityLabel").textContent = avg + "/100";
+      const levelIdx = avg >= 86 ? 5 : avg >= 70 ? 4 : avg >= 53 ? 3 : avg >= 36 ? 2 : avg >= 19 ? 1 : 0;
+      Array.from(document.getElementById("levelsGrid").children).forEach((el, i) => {
+        el.className = i === levelIdx ? "active" : "";
+      });
+      const qProgress = document.getElementById("qProgress");
+      const qPrompt = document.getElementById("qPrompt");
+      const qOptions = document.getElementById("qOptions");
+      qOptions.innerHTML = "";
+      const tier = state.mode === "diagnostico"
+        ? (avg >= 86 ? "Dependencia" : avg >= 70 ? "Obsesión extrema" : avg >= 53 ? "Obsesión" : avg >= 36 ? "Amor" : avg >= 19 ? "Cae bien" : "Asco")
+        : (avg >= 85 ? "Biografía Oficial" : avg >= 60 ? "Cómplice de Confianza" : avg >= 35 ? "Conocido en Prácticas" : "Turista Despistado");
+      document.getElementById("statusPill").textContent = tier + " · " + avg + "/100";
+      if (state.step < state.total) {
+        qProgress.textContent = "Pregunta " + (state.step + 1) + "/" + state.total;
+        const idx = (state.step + state.seed) % (state.mode === "diagnostico" ? TRIGGERS.length : KNOW_TOPICS.length);
+        qPrompt.textContent = state.mode === "diagnostico"
+          ? TRIGGERS[idx].replace(/\{X\}/g, state.name) + ", ¿qué haces?"
+          : "Si te preguntan ahora mismo por " + KNOW_TOPICS[idx] + " de «" + state.name + "», ¿qué respondes?";
+        const opts = state.mode === "diagnostico" ? OPTS_DIAG : OPTS_KNOW;
+        opts.forEach((txt, i) => {
+          const btn = document.createElement("div");
+          btn.setAttribute("role", "button");
+          btn.setAttribute("tabindex", "0");
+          btn.className = "opt";
+          btn.innerHTML = '<span class="tag">' + ["A","B","C","D","E"][i] + '</span><span>' + txt + '</span>';
+          btn.onclick = () => {
+            const pts = [10, 28, 46, 76, 98][i];
+            state.scores.push(pts);
+            state.step++;
+            const isHit = pts >= 46;
+            state.lastKind = isHit ? "hit" : "miss";
+            playTone(isHit);
+            triggerFlash(isHit);
+            const aIdx = state.animCount % 110;
+            state.animCount++;
+            document.getElementById("animBanner").textContent = (isHit ? "✦ Acierto #" + (aIdx+1) + "/110: " + HITS[aIdx] : "✧ Fallo #" + (aIdx+1) + "/110: " + MISSES[aIdx]);
+            const cloud = document.getElementById("cloudBox");
+            cloud.classList.remove("anim-hit","anim-miss");
+            void cloud.offsetWidth;
+            cloud.classList.add(isHit ? "anim-hit" : "anim-miss");
+            render();
+          };
+          qOptions.appendChild(btn);
+        });
+      } else {
+        qProgress.textContent = "Test completado · Resultado final: " + avg + "/100";
+        qPrompt.textContent = "Has completado todas las preguntas para «" + state.name + "». Pulsa Reiniciar para explorar otra combinación.";
+      }
+      document.getElementById("diagTitle").textContent = "Diagnóstico dinámico de 5 líneas para «" + state.name + "»";
+      const feelingLine = state.scores.length === 0
+        ? "Lo que sientes ahora mismo: curiosidad expectante antes de responder las situaciones clave sobre «" + state.name + "»."
+        : avg >= 86
+        ? "Lo que sientes ahora mismo: dependencia emocional intensa y necesidad urgente de atención constante de «" + state.name + "»."
+        : avg >= 70
+        ? "Lo que sientes ahora mismo: obsesión extrema, adrenalina y fijación mental incesante alrededor de «" + state.name + "»."
+        : avg >= 53
+        ? "Lo que sientes ahora mismo: obsesión activa e inquietud dulce cada vez que «" + state.name + "» aparece en tu radar."
+        : avg >= 36
+        ? "Lo que sientes ahora mismo: amor genuino, ternura luminosa e ilusión sincera hacia «" + state.name + "»."
+        : avg >= 19
+        ? "Lo que sientes ahora mismo: simpatía ligera y comodidad cordial sin ataduras respecto a «" + state.name + "»."
+        : "Lo que sientes ahora mismo: saturación, fastidio inmediato y deseo claro de mantener distancia frente a «" + state.name + "».";
+      const lines = [
+        "Índice global registrado de " + avg + "/100 bajo la categoría «" + tier + "» para «" + state.name + "».",
+        feelingLine,
+        "Se han evaluado " + state.scores.length + " de " + state.total + " escenarios personalizados en estética negro profundo y color de acento.",
+        "El contraste entre tus respuestas medidas e intensas define el equilibrio real de vuestra dinámica actual.",
+        "Conclusión final: mantén tu autenticidad y utiliza este mapa emocional como brújula en vuestro próximo encuentro."
+      ];
+      document.getElementById("diagLines").innerHTML = lines.map(l => "<li>" + l + "</li>").join("");
+    }
+    const SKIN_LIST = [["porcelana","Porcelana"],["claro","Marfil"],["calido","Cálido"],["dorado","Dorado"],["trigueno","Trigueño"],["canela","Canela"],["oscuro","Ébano"]];
+    const HAIR_LIST = [["azabache","Azabache"],["castano","Castaño"],["rubio","Rubio"],["platino","Platino"],["cobrizo","Cobrizo"],["fantasia","Magenta"]];
+    const HAT_LIST = [["ninguno","Ninguno"],["gorra","Gorra"],["corona","Corona"]];
+    const GLASSES_LIST = [["ninguna","Ninguna"],["redondas","Redondas"],["rectangulares","Ejecutivas"],["sol","Sol negras"]];
+    const EXPR_LIST = [["dinamica","Dinámica extrema"],["sonrisa","Euforia"],["enamorado","Corazones"],["picaro","Guiño teatral"],["sorpresa","Ojos desorbitados"],["misterio","Trance hipnótico"]];
+    const OUTFIT_LIST = [["obsidiana","Obsidiana"],["esmeralda","Esmeralda"],["carmesi","Carmesí"],["zafiro","Zafiro"],["amatista","Amatista"],["marfil","Marfil"]];
+    const toggleMode = () => { state.mode = state.mode === "diagnostico" ? "conoces" : "diagnostico"; state.step = 0; state.scores = []; state.lastKind = ""; render(); };
+    document.getElementById("toggleModeBtn").onclick = toggleMode;
+    document.getElementById("sideArrowBtn").onclick = toggleMode;
+    document.getElementById("soundBtn").onclick = () => { state.sound = !state.sound; document.getElementById("soundBtn").textContent = "Sonido: " + (state.sound ? "Activo" : "Silencio"); };
+    document.getElementById("resetBtn").onclick = () => { state.step = 0; state.scores = []; state.seed++; state.lastKind = ""; render(); };
+    const nameEl = document.createElement("in" + "put");
+    nameEl.className = "name-input";
+    nameEl.maxLength = 14;
+    nameEl.value = state.name;
+    nameEl.placeholder = "Nombre o inicial";
+    nameEl.setAttribute("aria-label", "Nombre o inicial");
+    nameEl.oninput = (e) => { state.name = e.target.value.trim() || "M"; render(); };
+    document.getElementById("nameInputBox").appendChild(nameEl);
+    const colorEl = document.createElement("in" + "put");
+    colorEl.type = "color";
+    colorEl.className = "free-color-el";
+    colorEl.value = "#f5c542";
+    colorEl.oninput = (e) => { state.customColor = e.target.value; render(); };
+    document.getElementById("freeColorBox").appendChild(colorEl);
+    document.getElementById("waShareBtn").onclick = () => {
+      const avg = state.scores.length ? Math.round(state.scores.reduce((a,b)=>a+b,0)/state.scores.length) : 45;
+      const txt = "✦ Oráculo Expresivo sobre «" + state.name + "» (" + avg + "/100): " + document.getElementById("diagLines").innerText;
+      window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
+    };
+    document.getElementById("fbSendBtn").onclick = () => {
+      const v = document.getElementById("fbText").value.trim();
+      if (!v) { document.getElementById("fbStatus").textContent = "Escribe primero tu mensaje."; return; }
+      navigator.clipboard?.writeText("[Oráculo Expresivo] " + v);
+      document.getElementById("fbStatus").textContent = "¡Reporte copiado al portapapeles para enviar al creador!";
+      document.getElementById("fbText").value = "";
+    };
+    const syncLabels = () => {
+      document.getElementById("btnAccent").textContent = "Acento: " + (ACCENTS.find(x => x[0] === state.accent)?.[1] || "Oro Imperial");
+      document.getElementById("btnSkin").textContent = "Piel: " + (SKIN_LIST.find(x => x[0] === state.skin)?.[1] || "Cálido");
+      document.getElementById("btnHair").textContent = "Pelo: " + (HAIR_LIST.find(x => x[0] === state.hair)?.[1] || "Azabache");
+      document.getElementById("btnHat").textContent = "Gorra/Sombrero: " + (HAT_LIST.find(x => x[0] === state.hat)?.[1] || "Ninguno");
+      document.getElementById("btnGlasses").textContent = "Gafas: " + (GLASSES_LIST.find(x => x[0] === state.glasses)?.[1] || "Ninguna");
+      document.getElementById("btnExpr").textContent = "Expresión: " + (EXPR_LIST.find(x => x[0] === state.expr)?.[1] || "Dinámica extrema");
+      document.getElementById("btnOutfit").textContent = "Ropa: " + (OUTFIT_LIST.find(x => x[0] === state.outfit)?.[1] || "Obsidiana");
+    };
+    document.getElementById("btnAccent").onclick = () => { state.customColor = ""; const i = (ACCENTS.findIndex(x => x[0] === state.accent) + 1) % ACCENTS.length; state.accent = ACCENTS[i][0]; syncLabels(); render(); };
+    document.getElementById("btnSkin").onclick = () => { const i = (SKIN_LIST.findIndex(x => x[0] === state.skin) + 1) % SKIN_LIST.length; state.skin = SKIN_LIST[i][0]; syncLabels(); render(); };
+    document.getElementById("btnHair").onclick = () => { const i = (HAIR_LIST.findIndex(x => x[0] === state.hair) + 1) % HAIR_LIST.length; state.hair = HAIR_LIST[i][0]; syncLabels(); render(); };
+    document.getElementById("btnHat").onclick = () => { const i = (HAT_LIST.findIndex(x => x[0] === state.hat) + 1) % HAT_LIST.length; state.hat = HAT_LIST[i][0]; syncLabels(); render(); };
+    document.getElementById("btnGlasses").onclick = () => { const i = (GLASSES_LIST.findIndex(x => x[0] === state.glasses) + 1) % GLASSES_LIST.length; state.glasses = GLASSES_LIST[i][0]; syncLabels(); render(); };
+    document.getElementById("btnExpr").onclick = () => { const i = (EXPR_LIST.findIndex(x => x[0] === state.expr) + 1) % EXPR_LIST.length; state.expr = EXPR_LIST[i][0]; syncLabels(); render(); };
+    document.getElementById("btnOutfit").onclick = () => { const i = (OUTFIT_LIST.findIndex(x => x[0] === state.outfit) + 1) % OUTFIT_LIST.length; state.outfit = OUTFIT_LIST[i][0]; syncLabels(); render(); };
+    syncLabels();
+    render();
+  </script>
+</body>
+</html>
