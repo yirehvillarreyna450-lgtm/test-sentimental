@@ -11,8 +11,8 @@
     header { position: sticky; top: 0; z-index: 20; background: rgba(4,4,6,0.96); border-bottom: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .brand { font-weight: 600; color: var(--gold); letter-spacing: 0.04em; font-size: 15px; }
     nav { display: flex; flex-wrap: wrap; gap: 8px; }
-    nav a { color: #e5dcc5; text-decoration: none; font-size: 13px; padding: 6px 10px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--gold) 32%, transparent); }
-    nav a:hover { border-color: var(--gold); color: var(--gold); }
+    nav .nav-pill { color: #e5dcc5; font-size: 13px; padding: 6px 12px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent); cursor: pointer; user-select: none; }
+    nav .nav-pill.active { background: var(--gold); color: #050507; border-color: var(--gold); font-weight: 600; }
     .hero { padding: 26px 20px; background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--gold) 18%, transparent), transparent 65%); border-bottom: 1px solid color-mix(in srgb, var(--gold) 35%, transparent); }
     .hero h1 { font-size: 24px; margin: 10px 0; font-weight: 600; }
     .hero h1 span { color: var(--gold); }
@@ -66,87 +66,105 @@
 </head>
 <body>
   <div id="flashOverlay" class="flash-overlay"></div>
-  <header>
-    <div class="brand">✦ ORÁCULO EXPRESIVO · «<span id="hdrName">M</span>»</div>
-    <nav>
-      <a href="#bienvenida">Inicio</a>
-      <a href="#abecedario">Abecedario A–Z + Ñ</a>
-      <a href="#test">Test Interactivo</a>
-      <a href="#diagnostico">Diagnóstico 5 Líneas</a>
-      <a href="#buzon">Sugerencias / Errores</a>
-    </nav>
-  </header>
-  <section id="bienvenida" class="hero">
-    <span class="pill">Negro Profundo &amp; Selector de Color Libre · Expresiones Exageradas · 6 Niveles (Asco → Dependencia) · 220 Animaciones</span>
-    <h1>Descubre qué revela tu mente sobre <span id="heroName">«M»</span></h1>
-    <p>Personaliza tu avatar, elige cualquier letra del abecedario español A–Z más Ñ, selecciona color predefinido o libre, cambia entre modos de juego y recibe un diagnóstico dinámico de 5 líneas con sonidos dramáticos suaves, destellos y botón de compartir por WhatsApp.</p>
-  </section>
-  <main>
-    <section id="abecedario" class="card">
-      <div class="stage">
-        <div class="stage-badge"><span class="dot"></span><span id="statusPill">Asco · 15/100</span></div>
-        <div id="sideArrowBtn" role="button" tabindex="0" class="stage-arrow" aria-label="Cambiar entre Diagnóstico y Qué tanto lo conoces">›</div>
-        <div class="avatar-wrap">
-          <svg id="avatarSvg" width="144" height="164" viewBox="0 0 128 148" aria-label="Ilustración del personaje con expresiones exageradas"></svg>
-          <div class="trail-dots"><span></span><span></span></div>
-        </div>
-        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
-          <div id="cloudBox" class="cloud">M</div>
-          <p id="animBanner" style="color:var(--muted);font-size:12px;text-align:center;max-width:270px;">220 animaciones únicas y expresiones dramáticas listas para reaccionar.</p>
-        </div>
-      </div>
-      <div class="controls" style="justify-content: space-between;">
-        <h2>1. Abecedario (A–Z, Ñ), Selector de Color y Avatar Exagerado</h2>
-        <div className="controls">
-          <div id="nameInputBox"></div>
-          <div id="toggleModeBtn" role="button" tabindex="0" class="btn primary">Cambiar modo</div>
-          <div id="soundBtn" role="button" tabindex="0" class="btn">Sonido: Activo</div>
-          <div id="resetBtn" role="button" tabindex="0" class="btn">Reiniciar</div>
-        </div>
-      </div>
-      <div class="avatar-custom">
-        <div id="btnAccent" role="button" tabindex="0" class="chip-btn">Acento: Oro Imperial</div>
-        <label class="color-picker-wrap">Color libre: <span id="freeColorBox"></span></label>
-        <div id="btnSkin" role="button" tabindex="0" class="chip-btn">Piel: Cálido</div>
-        <div id="btnHair" role="button" tabindex="0" class="chip-btn">Pelo: Azabache</div>
-        <div id="btnHat" role="button" tabindex="0" class="chip-btn">Gorra/Sombrero: Ninguno</div>
-        <div id="btnGlasses" role="button" tabindex="0" class="chip-btn">Gafas: Ninguna</div>
-        <div id="btnExpr" role="button" tabindex="0" class="chip-btn">Expresión: Dinámica extrema</div>
-        <div id="btnOutfit" role="button" tabindex="0" class="chip-btn">Ropa: Obsidiana</div>
-      </div>
-      <div id="alphaGrid" class="alpha"></div>
-    </section>
-    <section id="test" class="card">
-      <h2 id="qProgress">Pregunta 1/6</h2>
-      <div class="intensity-box">
-        <div style="display:flex;justify-content:space-between;font-size:12px;">
-          <span style="color:var(--gold);font-weight:600;">Barra de intensidad de 6 niveles (Asco → Dependencia)</span>
-          <span id="intensityLabel" style="color:var(--gold);font-weight:700;">45/100</span>
-        </div>
-        <div class="intensity-track"><div id="intensityFill" class="intensity-fill" style="width:45%;"></div></div>
-        <div id="levelsGrid" class="levels-grid">
-          <span>Asco</span><span>Cae bien</span><span>Amor</span><span>Obsesión</span><span>Obs. extrema</span><span>Dependencia</span>
-        </div>
-      </div>
-      <p id="qPrompt" style="font-size:16px;line-height:1.5;"></p>
-      <div id="qOptions" class="options"></div>
-    </section>
-    <section id="diagnostico" class="card">
-      <div class="controls" style="justify-content:space-between;">
-        <h2 id="diagTitle">Diagnóstico dinámico de 5 líneas para «M»</h2>
-        <div id="waShareBtn" role="button" tabindex="0" class="btn primary">Compartir por WhatsApp</div>
-      </div>
-      <ol id="diagLines"></ol>
-    </section>
-    <section id="buzon" class="card">
-      <h2>Buzón de Sugerencias y Reporte de Errores</h2>
-      <textarea id="fbText" class="fb-area" rows="3" placeholder="Escribe aquí tu sugerencia o el error detectado…"></textarea>
-      <div class="controls">
-        <div id="fbSendBtn" role="button" tabindex="0" class="btn primary">Copiar reporte para el creador</div>
-        <span id="fbStatus" style="font-size:12px;color:var(--muted);"></span>
+    <header>
+      <div class="brand">✦ ORÁCULO EXPRESIVO · «<span id="hdrName">M</span>»</div>
+      <nav>
+        <div id="navInicioBtn" role="button" tabindex="0" class="nav-pill active">Página 1 · Inicio y Personalización</div>
+        <div id="navTestBtn" role="button" tabindex="0" class="nav-pill">Página 2 · Tipo Test y Reacciones</div>
+      </nav>
+    </header>
+    <div id="pageInicio">
+    <section id="bienvenida" className="hero">
+      <span className="pill">Página 1 de Inicio · Personalización Total del Avatar (Hombre / Mujer), Color y Abecedario A–Z + Ñ</span>
+      <h1>Elige modo de juego o personaliza todo sobre <span id="heroName">«M»</span></h1>
+      <p>Configura tu personaje, el género (Hombre o Mujer), el color de acento y el abecedario español A–Z más Ñ, comparte la app, envía sugerencias o reportes al creador y elige tu modo de juego obligatorio para pasar a la Página 2 del Tipo Test.</p>
+      <div className="controls" style="margin-top:14px;">
+        <div id="startDiagBtn" role="button" tabindex="0" class="btn primary">▶ Elegir Modo 1: Diagnóstico (6 Niveles)</div>
+        <div id="startKnowBtn" role="button" tabindex="0" class="btn">⚡ Elegir Modo 2: ¿Qué tanto lo conoces?</div>
+        <div id="homeShareBtn" role="button" tabindex="0" class="btn">📤 Compartir App</div>
+        <div id="homeWaBtn" role="button" tabindex="0" class="btn">💬 Compartir por WhatsApp</div>
       </div>
     </section>
-  </main>
+    <main>
+      <section id="abecedario" class="card">
+        <div class="controls" style="justify-content: space-between;">
+          <h2>1. Abecedario (A–Z, Ñ), Género (Hombre/Mujer), Color y Avatar Exagerado</h2>
+          <div class="controls">
+            <div id="nameInputBox"></div>
+            <div id="soundBtn" role="button" tabindex="0" class="btn">Sonido: Activo</div>
+            <div id="resetBtn" role="button" tabindex="0" class="btn">Reiniciar</div>
+          </div>
+        </div>
+        <div class="avatar-custom">
+          <div id="btnGender" role="button" tabindex="0" class="chip-btn">Género: Hombre</div>
+          <div id="btnAccent" role="button" tabindex="0" class="chip-btn">Acento: Oro Imperial</div>
+          <label class="color-picker-wrap">Color libre: <span id="freeColorBox"></span></label>
+          <div id="btnSkin" role="button" tabindex="0" class="chip-btn">Piel: Cálido</div>
+          <div id="btnHair" role="button" tabindex="0" class="chip-btn">Pelo: Azabache</div>
+          <div id="btnHat" role="button" tabindex="0" class="chip-btn">Gorra/Sombrero: Ninguno</div>
+          <div id="btnGlasses" role="button" tabindex="0" class="chip-btn">Gafas: Ninguna</div>
+          <div id="btnExpr" role="button" tabindex="0" class="chip-btn">Expresión: Dinámica extrema</div>
+          <div id="btnOutfit" role="button" tabindex="0" class="chip-btn">Ropa: Obsidiana</div>
+        </div>
+        <div id="alphaGrid" class="alpha"></div>
+      </section>
+      <section id="buzon" class="card">
+        <div class="controls" style="justify-content: space-between;">
+          <h2>2. Reportar Error o Sugerencia Directamente en Inicio</h2>
+          <div id="fbTypeBtn" role="button" tabindex="0" class="chip-btn">Tipo: Sugerencia</div>
+        </div>
+        <textarea id="fbText" class="fb-area" rows="3" placeholder="Escribe aquí tu sugerencia o el error detectado…"></textarea>
+        <div class="controls">
+          <div id="fbSendBtn" role="button" tabindex="0" class="btn primary">Enviar / Copiar reporte para el creador</div>
+          <span id="fbStatus" style="font-size:12px;color:var(--muted);"></span>
+        </div>
+      </section>
+    </main>
+    </div>
+    <div id="pageTest" style="display:none;">
+    <main>
+      <section class="card">
+        <div class="controls" style="justify-content:space-between;">
+          <div id="backInicioBtn" role="button" tabindex="0" class="btn">← Volver a Página 1 (Inicio y Personalizar)</div>
+          <div id="toggleModeBtn" role="button" tabindex="0" class="btn primary">Cambiar modo de juego</div>
+        </div>
+        <div class="stage">
+          <div class="stage-badge"><span class="dot"></span><span id="statusPill">Asco · 15/100</span></div>
+          <div id="sideArrowBtn" role="button" tabindex="0" class="stage-arrow" aria-label="Cambiar entre Diagnóstico y Qué tanto lo conoces">›</div>
+          <div class="avatar-wrap">
+            <svg id="avatarSvg" width="144" height="164" viewBox="0 0 128 148" aria-label="Ilustración del personaje con expresiones exageradas"></svg>
+            <div class="trail-dots"><span></span><span></span></div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <div id="cloudBox" class="cloud">M</div>
+            <p id="animBanner" style="color:var(--muted);font-size:12px;text-align:center;max-width:270px;">220 animaciones únicas y sonidos distintos en cada respuesta.</p>
+          </div>
+        </div>
+      </section>
+      <section id="test" class="card">
+        <h2 id="qProgress">Pregunta 1/6</h2>
+        <div class="intensity-box">
+          <div style="display:flex;justify-content:space-between;font-size:12px;">
+            <span style="color:var(--gold);font-weight:600;">Barra de intensidad de 6 niveles (Asco → Dependencia)</span>
+            <span id="intensityLabel" style="color:var(--gold);font-weight:700;">45/100</span>
+          </div>
+          <div class="intensity-track"><div id="intensityFill" class="intensity-fill" style="width:45%;"></div></div>
+          <div id="levelsGrid" class="levels-grid">
+            <span>Asco</span><span>Cae bien</span><span>Amor</span><span>Obsesión</span><span>Obs. extrema</span><span>Dependencia</span>
+          </div>
+        </div>
+        <p id="qPrompt" style="font-size:16px;line-height:1.5;"></p>
+        <div id="qOptions" class="options"></div>
+      </section>
+      <section id="diagnostico" class="card">
+        <div class="controls" style="justify-content:space-between;">
+          <h2 id="diagTitle">Diagnóstico dinámico de 5 líneas para «M»</h2>
+          <div id="waShareBtn" role="button" tabindex="0" class="btn primary">Compartir por WhatsApp</div>
+        </div>
+        <ol id="diagLines"></ol>
+      </section>
+    </main>
+    </div>
   <footer>
     <span>Oráculo Expresivo · Página HTML Completa en Negro Profundo (Lista para GitHub Pages como index.html)</span>
     <span>Abecedario A–Z + Ñ · 6 Niveles Emocionales · 220 Animaciones</span>
@@ -209,21 +227,25 @@
     const SKIN_MAP = { porcelana: "#fde8de", claro: "#fbe0d4", calido: "#f7c9b6", dorado: "#eab792", trigueno: "#e0a583", canela: "#b97553", oscuro: "#7a4833" };
     const HAIR_MAP = { azabache: "#14141c", castano: "#4a2518", rubio: "#d4a24c", platino: "#e5e7eb", cobrizo: "#9a3412", fantasia: "#db2777" };
     const OUTFIT_MAP = { obsidiana: ["#121217","#f5c542"], esmeralda: ["#0d2b22","#d4af37"], carmesi: ["#2e1018","#f5c542"], zafiro: ["#101e36","#fde047"], amatista: ["#231233","#f5c542"], marfil: ["#f4efe4","#b8860b"] };
-    let state = { name: INIT.personName || "M", mode: INIT.mode || "diagnostico", total: INIT.questionCount || 6, accent: INIT.accentTheme || "oro", customColor: "", sound: true, step: 0, scores: [], seed: 1, animCount: 0, lastKind: "", skin: INIT.skinTone || "calido", hair: INIT.hairTone || "azabache", hat: INIT.headwear || "ninguno", glasses: INIT.glasses || "ninguna", expr: INIT.expressionMode || "dinamica", outfit: INIT.outfitColor || "obsidiana" };
-    function playTone(isHit) {
+    let state = { screen: "inicio", name: INIT.personName || "M", gender: INIT.gender === "mujer" ? "mujer" : "hombre", mode: INIT.mode || "diagnostico", modeChosen: false, total: INIT.questionCount || 6, accent: INIT.accentTheme || "oro", customColor: "", sound: true, step: 0, scores: [], seed: 1, animCount: 0, lastKind: "", fbKind: "sugerencia", skin: INIT.skinTone || "calido", hair: INIT.hairTone || "azabache", hat: INIT.headwear || "ninguno", glasses: INIT.glasses || "ninguna", expr: INIT.expressionMode || "dinamica", outfit: INIT.outfitColor || "obsidiana" };
+    function playTone(optIndex) {
       if (!state.sound) return;
       try {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return;
         const ctx = new Ctx();
         const now = ctx.currentTime;
+        const freqs = [164.81, 220.0, 293.66, 392.0, 523.25];
+        const endFreqs = [82.41, 185.0, 369.99, 587.33, 880.0];
+        const types = ["sawtooth", "triangle", "sine", "triangle", "sine"];
+        const idx = typeof optIndex === "number" ? optIndex : 2;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.type = isHit ? "sine" : "triangle";
-        osc.frequency.setValueAtTime(isHit ? 261.63 : 146.83, now);
-        osc.frequency.exponentialRampToValueAtTime(isHit ? 523.25 : 98, now + 0.45);
+        osc.type = types[idx] || "sine";
+        osc.frequency.setValueAtTime(freqs[idx] || 261.63, now);
+        osc.frequency.exponentialRampToValueAtTime(endFreqs[idx] || 523.25, now + 0.45);
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.035, now + 0.03);
+        gain.gain.linearRampToValueAtTime(0.042, now + 0.03);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
         osc.connect(gain); gain.connect(ctx.destination);
         osc.start(now); osc.stop(now + 0.5);
@@ -300,18 +322,29 @@
       if (state.lastKind === "miss") {
         extraSvg += '<path d="M34 74 Q29 94 34 104 Q39 94 34 74 Z" fill="#38bdf8"/><path d="M94 74 Q89 94 94 104 Q99 94 94 74 Z" fill="#38bdf8"/>';
       }
+      const hairFrontSvg = state.gender === "mujer"
+        ? '<path d="M24 58 C20 20 108 20 104 58 C94 42 74 34 64 46 C54 34 34 42 24 58 Z" fill="' + hair + '"/>'
+        : '<path d="M25 56 C22 22 106 22 103 56 C90 36 38 36 25 56 Z" fill="' + hair + '"/>';
+      const hairBackSvg = state.gender === "mujer"
+        ? '<path d="M22 52 Q16 105 32 126 L96 126 Q112 105 106 52 Z" fill="' + hair + '"/>'
+        : '';
       document.getElementById("avatarSvg").innerHTML =
+        hairBackSvg +
         '<rect x="52" y="96" width="24" height="22" rx="7" fill="' + skin + '"/>' +
         '<path d="M16 146 C20 116 42 112 64 112 C86 112 108 116 112 146 Z" fill="' + outfit[0] + '" stroke="' + cPrimary + '" stroke-width="2.2"/>' +
         '<circle cx="24" cy="68" r="8" fill="' + skin + '"/><circle cx="104" cy="68" r="8" fill="' + skin + '"/>' +
         '<ellipse cx="64" cy="64" rx="38" ry="41" fill="' + skin + '" stroke="' + cPrimary + '" stroke-width="1.8"/>' +
-        '<path d="M24 58 C20 22 108 22 104 58 C92 40 36 40 24 58 Z" fill="' + hair + '"/>' +
+        hairFrontSvg +
         hatSvg +
         '<ellipse cx="38" cy="77" rx="11" ry="6" fill="#fb7185" fill-opacity="0.5"/>' +
         '<ellipse cx="90" cy="77" rx="11" ry="6" fill="#fb7185" fill-opacity="0.5"/>' +
         eyesSvg + glassesSvg + mouthSvg + extraSvg;
     }
     function render() {
+      document.getElementById("pageInicio").style.display = state.screen === "inicio" ? "block" : "none";
+      document.getElementById("pageTest").style.display = state.screen === "test" ? "block" : "none";
+      document.getElementById("navInicioBtn").className = "nav-pill" + (state.screen === "inicio" ? " active" : "");
+      document.getElementById("navTestBtn").className = "nav-pill" + (state.screen === "test" ? " active" : "");
       document.getElementById("hdrName").textContent = state.name;
       document.getElementById("heroName").textContent = "«" + state.name + "»";
       document.getElementById("cloudBox").textContent = state.name.slice(0, 12);
@@ -363,7 +396,7 @@
             state.step++;
             const isHit = pts >= 46;
             state.lastKind = isHit ? "hit" : "miss";
-            playTone(isHit);
+            playTone(i);
             triggerFlash(isHit);
             const aIdx = state.animCount % 110;
             state.animCount++;
@@ -409,7 +442,36 @@
     const GLASSES_LIST = [["ninguna","Ninguna"],["redondas","Redondas"],["rectangulares","Ejecutivas"],["sol","Sol negras"]];
     const EXPR_LIST = [["dinamica","Dinámica extrema"],["sonrisa","Euforia"],["enamorado","Corazones"],["picaro","Guiño teatral"],["sorpresa","Ojos desorbitados"],["misterio","Trance hipnótico"]];
     const OUTFIT_LIST = [["obsidiana","Obsidiana"],["esmeralda","Esmeralda"],["carmesi","Carmesí"],["zafiro","Zafiro"],["amatista","Amatista"],["marfil","Marfil"]];
-    const toggleMode = () => { state.mode = state.mode === "diagnostico" ? "conoces" : "diagnostico"; state.step = 0; state.scores = []; state.lastKind = ""; render(); };
+    const toggleMode = () => { state.mode = state.mode === "diagnostico" ? "conoces" : "diagnostico"; state.modeChosen = true; state.step = 0; state.scores = []; state.lastKind = ""; render(); };
+    document.getElementById("navInicioBtn").onclick = () => { state.screen = "inicio"; render(); window.scrollTo(0, 0); };
+    document.getElementById("navTestBtn").onclick = () => {
+      if (!state.modeChosen) {
+        alert("Elige primero en la Página 1 de Inicio el modo de juego que deseas iniciar.");
+        return;
+      }
+      state.screen = "test"; playTone(3); render(); window.scrollTo(0, 0);
+    };
+    document.getElementById("backInicioBtn").onclick = () => { state.screen = "inicio"; render(); window.scrollTo(0, 0); };
+    document.getElementById("startDiagBtn").onclick = () => { state.mode = "diagnostico"; state.modeChosen = true; state.step = 0; state.scores = []; state.screen = "test"; playTone(3); triggerFlash(true); render(); window.scrollTo(0, 0); };
+    document.getElementById("startKnowBtn").onclick = () => { state.mode = "conoces"; state.modeChosen = true; state.step = 0; state.scores = []; state.screen = "test"; playTone(4); triggerFlash(true); render(); window.scrollTo(0, 0); };
+    document.getElementById("homeShareBtn").onclick = () => {
+      const shareTxt = "✦ Oráculo Expresivo sobre «" + state.name + "» · Personaliza tu avatar y descubre lo que sientes: " + window.location.href;
+      navigator.clipboard?.writeText(shareTxt);
+      alert("¡Enlace de compartir copiado al portapapeles!");
+    };
+    document.getElementById("homeWaBtn").onclick = () => {
+      const shareTxt = "✦ Oráculo Expresivo sobre «" + state.name + "» · Personaliza tu avatar y descubre lo que sientes: " + window.location.href;
+      window.open("https://wa.me/?text=" + encodeURIComponent(shareTxt), "_blank");
+    };
+    document.getElementById("btnGender").onclick = () => {
+      state.gender = state.gender === "hombre" ? "mujer" : "hombre";
+      document.getElementById("btnGender").textContent = "Género: " + (state.gender === "mujer" ? "Mujer" : "Hombre");
+      render();
+    };
+    document.getElementById("fbTypeBtn").onclick = () => {
+      state.fbKind = state.fbKind === "sugerencia" ? "error" : "sugerencia";
+      document.getElementById("fbTypeBtn").textContent = "Tipo: " + (state.fbKind === "error" ? "Reportar Error" : "Sugerencia");
+    };
     document.getElementById("toggleModeBtn").onclick = toggleMode;
     document.getElementById("sideArrowBtn").onclick = toggleMode;
     document.getElementById("soundBtn").onclick = () => { state.sound = !state.sound; document.getElementById("soundBtn").textContent = "Sonido: " + (state.sound ? "Activo" : "Silencio"); };
