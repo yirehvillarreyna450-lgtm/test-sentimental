@@ -79,8 +79,10 @@
       <h1>Elige modo de juego o personaliza todo sobre <span id="heroName">«M»</span></h1>
       <p>Configura tu personaje, el género (Hombre o Mujer), el color de acento y el abecedario español A–Z más Ñ, comparte la app, envía sugerencias o reportes al creador y elige tu modo de juego obligatorio para pasar a la Página 2 del Tipo Test.</p>
       <div className="controls" style="margin-top:14px;">
-        <div id="startDiagBtn" role="button" tabindex="0" class="btn primary">▶ Elegir Modo 1: Diagnóstico (6 Niveles)</div>
-        <div id="startKnowBtn" role="button" tabindex="0" class="btn">⚡ Elegir Modo 2: ¿Qué tanto lo conoces?</div>
+        <div id="startDiagBtn" role="button" tabindex="0" class="btn primary">▶ Modo 1: Diagnóstico (15 Preguntas)</div>
+        <div id="startKnowBtn" role="button" tabindex="0" class="btn">⚡ Modo 2: ¿Qué tanto lo conoces? (15)</div>
+        <div id="startApegoBtn" role="button" tabindex="0" class="btn">🧭 Modo 3: Mapa de Tu Apego y Límites Sanos (15)</div>
+        <div id="startExpBtn" role="button" tabindex="0" class="btn primary">🏆 Modo 4: Termómetro de Experiencias y Logros</div>
         <div id="homeShareBtn" role="button" tabindex="0" class="btn">📤 Compartir App</div>
         <div id="homeWaBtn" role="button" tabindex="0" class="btn">💬 Compartir por WhatsApp</div>
       </div>
@@ -142,7 +144,7 @@
         </div>
       </section>
       <section id="test" class="card">
-        <h2 id="qProgress">Pregunta 1/6</h2>
+        <h2 id="qProgress">Pregunta 1/15</h2>
         <div class="intensity-box">
           <div style="display:flex;justify-content:space-between;font-size:12px;">
             <span style="color:var(--gold);font-weight:600;">Barra de intensidad de 6 niveles (Asco → Dependencia)</span>
@@ -170,7 +172,7 @@
     <span>Abecedario A–Z + Ñ · 6 Niveles Emocionales · 220 Animaciones</span>
   </footer>
   <script>
-    const INIT = {"personName":"M","gender":"hombre","style":"urbano","relation":"crush","mode":"diagnostico","questionCount":6,"difficulty":"equilibrado","accentTheme":"oro","skinTone":"calido","hairTone":"azabache","hairStyle":"ondas","headwear":"ninguno","glasses":"ninguna","expressionMode":"dinamica","outfitColor":"obsidiana","cloudBorder":"clasico","eyeColor":"dorado","accessory":"ninguno"};
+    const INIT = {"personName":"M","gender":"hombre","style":"urbano","relation":"crush","mode":"diagnostico","questionCount":15,"difficulty":"equilibrado","accentTheme":"oro","skinTone":"calido","hairTone":"azabache","hairStyle":"ondas","headwear":"ninguno","glasses":"ninguna","expressionMode":"dinamica","outfitColor":"obsidiana","cloudBorder":"clasico","eyeColor":"dorado","accessory":"ninguno"};
     const ALPHABET = ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","Ñ","O","P","Q","R","S","T","U","V","W","X","Y","Z"];
     const TRIGGERS = [
       "Cuando «{X}» aparece en línea a las 2 de la madrugada",
@@ -212,6 +214,25 @@
       "Lo tengo bastante claro con pocos matices",
       "Lo sé con lujo de detalles y pruebas"
     ];
+    const APEGO_TOPICS = [
+      "Cuando «{X}» te pide algo que choca con tu descanso personal",
+      "Si siempre eres tú quien inicia la charla con «{X}»",
+      "Cuando «{X}» minimiza cómo te sentiste tras un malentendido",
+      "Si necesitas espacio a solas mientras tratas con «{X}»",
+      "Cuando «{X}» cambia de humor sin explicarte qué ocurre",
+      "Si «{X}» cruza un acuerdo importante ya hablado",
+      "Cuando compartes una vulnerabilidad profunda con «{X}»",
+      "Si «{X}» solo aparece cuando necesita apoyo o validación",
+      "Cuando surge un desacuerdo sobre tiempos y prioridades",
+      "Si sientes el impulso de decir sí a «{X}» por miedo a que se aleje"
+    ];
+    const OPTS_APEGO = [
+      "Cedo por completo y me adapto para evitar cualquier tensión",
+      "Me incomoda, pero callo y lo dejo pasar sin decir nada",
+      "Dudo entre complacer o marcar espacio, y respondo a medias",
+      "Expreso con calma lo que necesito cuidando el tono y el respeto",
+      "Sostengo un límite claro, amable y firme sin culpa ni miedo"
+    ];
     const HITS_BASE = ["Corona de Oro","Lluvia de Estrellas Áureas","Destello Diamante","Aura Imperial","Onda Sísmica Dorada","Corazones de Oro Puro","Salto Triunfal","Fuegos Artificiales Áureos","Órbita Solar","Giro de Victoria","Rayos del Olimpo","Escudo Invicto","Relámpago Dorado","Constelación Perfecta","Pulso Supernova","Lazo de Gala","Brillo Fénix","Anillos de Saturno","Chispa Alquímica","Sello Real","Cascada de Monedas","Vórtice Estelar"];
     const HITS = ["Imperial","Celestial","Supremo","Radiante","Infinito"].flatMap(m => HITS_BASE.map(b => b + " · " + m));
     const MISSES_BASE = ["Temblor Sísmico","Nube de Tormenta","Reloj de Arena Roto","Espiral de Mareo","Gota Fría Gigante","Rayo Carmesí","Grieta en el Cristal","Humo de Cortocircuito","Caída en Picado","Alarma Roja","Cadenas de Duda","Viento Helado","Interferencia Estática","Signos de Interrogación","Fantasmas del Despiste","Sombra Eclipse","Chispas de Error","Remolino Confuso","Péndulo Roto","Niebla Densa","Fragmentos Dispersos","Torbellino Oscuro"];
@@ -227,7 +248,16 @@
     const SKIN_MAP = { porcelana: "#fde8de", claro: "#fbe0d4", calido: "#f7c9b6", dorado: "#eab792", trigueno: "#e0a583", canela: "#b97553", oscuro: "#7a4833" };
     const HAIR_MAP = { azabache: "#14141c", castano: "#4a2518", rubio: "#d4a24c", platino: "#e5e7eb", cobrizo: "#9a3412", fantasia: "#db2777" };
     const OUTFIT_MAP = { obsidiana: ["#121217","#f5c542"], esmeralda: ["#0d2b22","#d4af37"], carmesi: ["#2e1018","#f5c542"], zafiro: ["#101e36","#fde047"], amatista: ["#231233","#f5c542"], marfil: ["#f4efe4","#b8860b"] };
-    let state = { screen: "inicio", name: INIT.personName || "M", gender: INIT.gender === "mujer" ? "mujer" : "hombre", mode: INIT.mode || "diagnostico", modeChosen: false, total: INIT.questionCount || 6, accent: INIT.accentTheme || "oro", customColor: "", sound: true, step: 0, scores: [], seed: 1, animCount: 0, lastKind: "", fbKind: "sugerencia", skin: INIT.skinTone || "calido", hair: INIT.hairTone || "azabache", hat: INIT.headwear || "ninguno", glasses: INIT.glasses || "ninguna", expr: INIT.expressionMode || "dinamica", outfit: INIT.outfitColor || "obsidiana" };
+    const EXP_LIST = [
+      { id: "miradas", label: "Miradas cómplices", pts: 5, freq: 329.63 },
+      { id: "citas", label: "Citas y encuentros", pts: 15, freq: 392.0 },
+      { id: "besos", label: "Besos dados", pts: 12, freq: 493.88 },
+      { id: "confesiones", label: "Confesiones de madrugada", pts: 18, freq: 523.25 },
+      { id: "noches", label: "Noches juntos", pts: 25, freq: 587.33 },
+      { id: "escapadas", label: "Escapadas y aventuras", pts: 30, freq: 659.25 },
+      { id: "intimidad", label: "Momentos de intimidad", pts: 40, freq: 783.99 }
+    ];
+    let state = { screen: "inicio", name: INIT.personName || "M", gender: INIT.gender === "mujer" ? "mujer" : "hombre", mode: INIT.mode || "diagnostico", modeChosen: false, total: INIT.questionCount || 15, accent: INIT.accentTheme || "oro", customColor: "", sound: true, step: 0, scores: [], seed: 1, animCount: 0, lastKind: "", fbKind: "sugerencia", skin: INIT.skinTone || "calido", hair: INIT.hairTone || "azabache", hat: INIT.headwear || "ninguno", glasses: INIT.glasses || "ninguna", expr: INIT.expressionMode || "dinamica", outfit: INIT.outfitColor || "obsidiana", exp: { miradas: 2, citas: 1, besos: 0, confesiones: 1, noches: 0, escapadas: 0, intimidad: 0 } };
     function playTone(optIndex) {
       if (!state.sound) return;
       try {
@@ -348,8 +378,8 @@
       document.getElementById("hdrName").textContent = state.name;
       document.getElementById("heroName").textContent = "«" + state.name + "»";
       document.getElementById("cloudBox").textContent = state.name.slice(0, 12);
-      document.getElementById("toggleModeBtn").textContent = state.mode === "diagnostico" ? "Cambiar a ¿Qué tanto lo conoces?" : "Volver a Diagnóstico";
-      document.getElementById("sideArrowBtn").textContent = state.mode === "diagnostico" ? "›" : "‹";
+      document.getElementById("toggleModeBtn").textContent = state.mode === "diagnostico" ? "Cambiar a ¿Qué tanto lo conoces?" : state.mode === "conoces" ? "Cambiar a Mapa de Tu Apego y Límites Sanos" : state.mode === "apego" ? "Cambiar a Termómetro de Experiencias y Logros" : "Volver a Diagnóstico";
+      document.getElementById("sideArrowBtn").textContent = "›";
       const alphaGrid = document.getElementById("alphaGrid");
       alphaGrid.innerHTML = "";
       ALPHABET.forEach(l => {
@@ -361,10 +391,13 @@
         b.onclick = () => { state.name = l; if (nameEl) nameEl.value = l; render(); };
         alphaGrid.appendChild(b);
       });
-      const avg = state.scores.length ? Math.round(state.scores.reduce((a,b)=>a+b,0)/state.scores.length) : 45;
+      const expTotal = EXP_LIST.reduce((acc, it) => acc + (state.exp[it.id] || 0) * it.pts, 0);
+      const avg = state.mode === "experiencias"
+        ? Math.min(100, Math.round((expTotal / 600) * 100))
+        : state.scores.length ? Math.round(state.scores.reduce((a,b)=>a+b,0)/state.scores.length) : 45;
       renderAvatar(avg);
       document.getElementById("intensityFill").style.width = Math.max(4, avg) + "%";
-      document.getElementById("intensityLabel").textContent = avg + "/100";
+      document.getElementById("intensityLabel").textContent = state.mode === "experiencias" ? expTotal + " pts" : avg + "/100";
       const levelIdx = avg >= 86 ? 5 : avg >= 70 ? 4 : avg >= 53 ? 3 : avg >= 36 ? 2 : avg >= 19 ? 1 : 0;
       Array.from(document.getElementById("levelsGrid").children).forEach((el, i) => {
         el.className = i === levelIdx ? "active" : "";
@@ -375,15 +408,43 @@
       qOptions.innerHTML = "";
       const tier = state.mode === "diagnostico"
         ? (avg >= 86 ? "Dependencia" : avg >= 70 ? "Obsesión extrema" : avg >= 53 ? "Obsesión" : avg >= 36 ? "Amor" : avg >= 19 ? "Cae bien" : "Asco")
-        : (avg >= 85 ? "Biografía Oficial" : avg >= 60 ? "Cómplice de Confianza" : avg >= 35 ? "Conocido en Prácticas" : "Turista Despistado");
-      document.getElementById("statusPill").textContent = tier + " · " + avg + "/100";
-      if (state.step < state.total) {
+        : state.mode === "conoces"
+        ? (avg >= 85 ? "Sintonía Empática" : avg >= 60 ? "Vínculo Cercano" : avg >= 35 ? "Exploración Consciente" : "Inicio de Descubrimiento")
+        : state.mode === "apego"
+        ? (avg >= 82 ? "Apego Seguro y Límites Claros" : avg >= 56 ? "Equilibrio Consciente" : avg >= 34 ? "Apego Complaciente" : "Coraza Evitativa")
+        : (expTotal >= 500 ? "Conexión Legendaria" : expTotal >= 220 ? "Química Ardiente" : expTotal >= 60 ? "Chispas en Ascenso" : "Territorio por Explorar");
+      document.getElementById("statusPill").textContent = tier + " · " + (state.mode === "experiencias" ? expTotal + " pts" : avg + "/100");
+      if (state.mode === "experiencias") {
+        qProgress.textContent = "Termómetro de Experiencias y Logros · " + expTotal + " pts";
+        qPrompt.textContent = "Suma o resta cada momento vivido con «" + state.name + "» para ganar puntos y desbloquear insignias:";
+        EXP_LIST.forEach(item => {
+          const cnt = state.exp[item.id] || 0;
+          const row = document.createElement("div");
+          row.className = "opt";
+          row.style.justifyContent = "space-between";
+          row.innerHTML = '<span><strong>' + item.label + '</strong> (+' + item.pts + ' pts/u) · Total: ' + (cnt * item.pts) + ' pts</span><span style="display:inline-flex;gap:8px;align-items:center;"><strong style="color:var(--gold);min-width:24px;text-align:center;">' + cnt + '</strong></span>';
+          const minus = document.createElement("span");
+          minus.className = "tag";
+          minus.textContent = "-";
+          minus.onclick = (e) => { e.stopPropagation(); if (state.exp[item.id] > 0) { state.exp[item.id]--; playTone(0); triggerFlash(false); render(); } };
+          const plus = document.createElement("span");
+          plus.className = "tag";
+          plus.textContent = "+";
+          plus.onclick = (e) => { e.stopPropagation(); state.exp[item.id]++; playTone(4); triggerFlash(true); const aIdx = state.animCount % 110; state.animCount++; document.getElementById("animBanner").textContent = "✦ +" + item.pts + " pts (" + item.label + ") · " + HITS[aIdx]; render(); };
+          row.lastElementChild.prepend(minus);
+          row.lastElementChild.append(plus);
+          qOptions.appendChild(row);
+        });
+      } else if (state.step < state.total) {
         qProgress.textContent = "Pregunta " + (state.step + 1) + "/" + state.total;
-        const idx = (state.step + state.seed) % (state.mode === "diagnostico" ? TRIGGERS.length : KNOW_TOPICS.length);
+        const bankLen = state.mode === "diagnostico" ? TRIGGERS.length : state.mode === "conoces" ? KNOW_TOPICS.length : APEGO_TOPICS.length;
+        const idx = (state.step + state.seed) % bankLen;
         qPrompt.textContent = state.mode === "diagnostico"
           ? TRIGGERS[idx].replace(/\{X\}/g, state.name) + ", ¿qué haces?"
-          : "Si te preguntan ahora mismo por " + KNOW_TOPICS[idx] + " de «" + state.name + "», ¿qué respondes?";
-        const opts = state.mode === "diagnostico" ? OPTS_DIAG : OPTS_KNOW;
+          : state.mode === "conoces"
+          ? "Si te preguntan ahora mismo por " + KNOW_TOPICS[idx] + " de «" + state.name + "», ¿qué respondes?"
+          : APEGO_TOPICS[idx].replace(/\{X\}/g, state.name) + ", ¿cómo respondes desde tus límites?";
+        const opts = state.mode === "diagnostico" ? OPTS_DIAG : state.mode === "conoces" ? OPTS_KNOW : OPTS_APEGO;
         opts.forEach((txt, i) => {
           const btn = document.createElement("div");
           btn.setAttribute("role", "button");
@@ -415,28 +476,28 @@
       }
       document.getElementById("diagTitle").textContent = "Diagnóstico dinámico de 5 líneas para «" + state.name + "»";
       const feelingLine = state.scores.length === 0
-        ? "Validación psicológica inicial: tu curiosidad por explorar lo que sientes hacia «" + state.name + "» es un primer paso sano de autoconocimiento."
+        ? "Tu curiosidad por explorar lo que sientes hacia «" + state.name + "» es un primer paso sano de autoconocimiento y claridad interior."
         : avg >= 86
-        ? "Validación empática: sientes una fuerte necesidad de atención y temor a la distancia con «" + state.name + "»; es humano sentirlo, pero tu paz interior te pertenece."
+        ? "Sientes una fuerte necesidad de atención y temor a la distancia con «" + state.name + "»; es humano sentirlo, pero tu paz interior te pertenece."
         : avg >= 70
-        ? "Validación empática: experimentas hipervigilancia y rumiación mental con «" + state.name + "»; tu mente busca certezas para calmar la incertidumbre."
+        ? "Experimentas hipervigilancia y rumiación mental con «" + state.name + "»; tu mente busca certezas para calmar la incertidumbre afectiva."
         : avg >= 53
-        ? "Validación empática: sientes atracción intensa e inquietud afectiva; es importante equilibrar esa energía con tus propios espacios y descanso."
+        ? "Sientes atracción intensa e inquietud afectiva; es importante equilibrar esa energía con tus propios espacios, amistades y descanso."
         : avg >= 36
-        ? "Validación empática: sientes ternura, ilusión cálida y aprecio genuino hacia «" + state.name + "», conectando desde un afecto sano y consciente."
+        ? "Sientes ternura, ilusión cálida y aprecio genuino hacia «" + state.name + "», conectando desde un afecto sano y consciente."
         : avg >= 19
-        ? "Validación empática: experimentas simpatía tranquila, respeto y ligereza emocional con «" + state.name + "», sin presiones ni ataduras."
-        : "Validación empática: sientes saturación o necesidad clara de distancia frente a «" + state.name + "»; escuchar esa incomodidad protege tu bienestar.";
+        ? "Experimentas simpatía tranquila, respeto y ligereza emocional con «" + state.name + "», sin presiones ni expectativas rígidas."
+        : "Sientes saturación o necesidad clara de distancia frente a «" + state.name + "»; escuchar esa incomodidad protege tu bienestar.";
       const adviceLine = avg >= 70
-        ? "Consejo psicológico práctico: haz una pausa consciente de 15 minutos antes de actuar por impulso, distingue hechos de suposiciones y prioriza tu autocuidado."
+        ? "Haz una pausa consciente antes de actuar por impulso, distingue los hechos reales de las suposiciones y prioriza tu autocuidado."
         : avg >= 36
-        ? "Consejo psicológico práctico: cultiva una comunicación abierta, honesta y recíproca con «" + state.name + "», manteniendo límites amables y tu autonomía."
-        : "Consejo psicológico práctico: respeta tu propio ritmo emocional, pon límites claros si necesitas espacio y dialoga desde la autenticidad sin forzarte.";
+        ? "Cultiva una comunicación abierta, honesta y recíproca con «" + state.name + "», manteniendo límites amables y tu propia autonomía."
+        : "Respeta tu propio ritmo emocional, pon límites claros si necesitas espacio y dialoga desde la autenticidad sin forzarte.";
       const lines = [
-        "Lectura psicológica (" + avg + "/100 · Nivel «" + tier + "» sobre «" + state.name + "») tras evaluar " + state.scores.length + " de " + state.total + " situaciones.",
+        "Tu vínculo con «" + state.name + "» se sitúa actualmente en el registro de «" + tier + "», reflejando cómo gestionas tu energía afectiva hoy.",
         feelingLine,
-        "Estilo de apego y regulación: observa cómo alternas entre respuestas serenas e intensas para comprender tus detonantes emocionales reales.",
-        "Comunicación consciente: expresar lo que sientes con calma y sin exigir respuestas inmediatas reduce la ansiedad y fortalece tu seguridad personal.",
+        "Observa cómo alternas entre respuestas serenas e intensas para comprender mejor tus detonantes emocionales reales.",
+        "Expresar lo que sientes con calma y sin exigir respuestas inmediatas reduce la ansiedad y fortalece tu seguridad personal.",
         adviceLine
       ];
       document.getElementById("diagLines").innerHTML = lines.map(l => "<li>" + l + "</li>").join("");
@@ -447,7 +508,7 @@
     const GLASSES_LIST = [["ninguna","Ninguna"],["redondas","Redondas"],["rectangulares","Ejecutivas"],["sol","Sol negras"]];
     const EXPR_LIST = [["dinamica","Dinámica extrema"],["sonrisa","Euforia"],["enamorado","Corazones"],["picaro","Guiño teatral"],["sorpresa","Ojos desorbitados"],["misterio","Trance hipnótico"]];
     const OUTFIT_LIST = [["obsidiana","Obsidiana"],["esmeralda","Esmeralda"],["carmesi","Carmesí"],["zafiro","Zafiro"],["amatista","Amatista"],["marfil","Marfil"]];
-    const toggleMode = () => { state.mode = state.mode === "diagnostico" ? "conoces" : "diagnostico"; state.modeChosen = true; state.step = 0; state.scores = []; state.lastKind = ""; render(); };
+    const toggleMode = () => { state.mode = state.mode === "diagnostico" ? "conoces" : state.mode === "conoces" ? "apego" : state.mode === "apego" ? "experiencias" : "diagnostico"; state.modeChosen = true; state.step = 0; state.scores = []; state.lastKind = ""; render(); };
     document.getElementById("navInicioBtn").onclick = () => { state.screen = "inicio"; render(); window.scrollTo(0, 0); };
     document.getElementById("navTestBtn").onclick = () => {
       if (!state.modeChosen) {
@@ -459,6 +520,8 @@
     document.getElementById("backInicioBtn").onclick = () => { state.screen = "inicio"; render(); window.scrollTo(0, 0); };
     document.getElementById("startDiagBtn").onclick = () => { state.mode = "diagnostico"; state.modeChosen = true; state.step = 0; state.scores = []; state.screen = "test"; playTone(3); triggerFlash(true); render(); window.scrollTo(0, 0); };
     document.getElementById("startKnowBtn").onclick = () => { state.mode = "conoces"; state.modeChosen = true; state.step = 0; state.scores = []; state.screen = "test"; playTone(4); triggerFlash(true); render(); window.scrollTo(0, 0); };
+    document.getElementById("startApegoBtn").onclick = () => { state.mode = "apego"; state.modeChosen = true; state.step = 0; state.scores = []; state.screen = "test"; playTone(4); triggerFlash(true); render(); window.scrollTo(0, 0); };
+    document.getElementById("startExpBtn").onclick = () => { state.mode = "experiencias"; state.modeChosen = true; state.screen = "test"; playTone(4); triggerFlash(true); render(); window.scrollTo(0, 0); };
     document.getElementById("homeShareBtn").onclick = () => {
       const shareTxt = "✦ Oráculo Expresivo sobre «" + state.name + "» · Personaliza tu avatar y descubre lo que sientes: " + window.location.href;
       navigator.clipboard?.writeText(shareTxt);
