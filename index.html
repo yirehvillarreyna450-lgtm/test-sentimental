@@ -186,7 +186,37 @@
       "Si «{X}» le da me gusta a una foto antigua tuya",
       "Cuando «{X}» escribe «tenemos que hablar»",
       "Si «{X}» te recomienda su serie favorita",
-      "Cuando notas que «{X}» cambió su foto de perfil"
+      "Cuando notas que «{X}» cambió su foto de perfil",
+      "Si «{X}» te envía un meme a mitad de la tarde",
+      "Cuando estás eligiendo ropa sabiendo que verás a «{X}»",
+      "Si «{X}» te pregunta cómo estuvo tu día",
+      "Cuando sueñas con «{X}» y despiertas mirando el móvil",
+      "Si «{X}» menciona a otra persona con entusiasmo",
+      "Cuando «{X}» te manda una nota de voz de 3 minutos",
+      "Si «{X}» te pide consejo sobre qué ponerse",
+      "Cuando ves el «escribiendo…» de «{X}» desaparecer",
+      "Si «{X}» comparte una indirecta sospechosa en notas",
+      "Cuando «{X}» te dice «avísame cuando llegues»",
+      "Si «{X}» te guarda el último trozo de comida",
+      "Cuando «{X}» te mira fijamente en silencio",
+      "Si «{X}» cancela un plan pero propone otro al instante",
+      "Cuando «{X}» te etiqueta en una publicación nostálgica",
+      "Si «{X}» recuerda un detalle minúsculo que contaste hace meses",
+      "Cuando ves que «{X}» usa una frase o expresión tuya",
+      "Si «{X}» te llama por teléfono sin avisar antes",
+      "Cuando «{X}» te pregunta qué planes tienes el fin de semana"
+    ];
+    const DIAG_CTX = [
+      "en medio de tu rutina diaria",
+      "mientras intentas mantener la calma",
+      "delante de tus amistades más observadoras",
+      "justo antes de irte a dormir",
+      "en un domingo por la tarde sin planes",
+      "mientras revisas tus notificaciones",
+      "en pleno transporte público",
+      "cuando jurabas que ya lo tenías superado",
+      "mientras tomas un café en silencio",
+      "en medio de una jornada ocupada"
     ];
     const KNOW_TOPICS = [
       "su pedido infalible cuando tiene hambre",
@@ -198,21 +228,63 @@
       "lo que nunca falta en su bolsillo",
       "su mayor miedo irracional",
       "cómo actúa cuando está nervioso",
-      "su plan ideal para un viernes por la noche"
+      "su plan ideal para un viernes por la noche",
+      "el emoji que usa para absolutamente todo",
+      "su sabor de helado o postre indiscutible",
+      "qué hace cuando se queda sin batería",
+      "su talento oculto más absurdo",
+      "lo que más odia que le hagan en una charla",
+      "su película o serie de confort",
+      "cómo reacciona ante una sorpresa inesperada",
+      "su bebida favorita para celebrar algo",
+      "el tipo de humor que siempre le saca risa",
+      "su mayor debilidad en una tienda",
+      "su lugar favorito para desconectar del ruido",
+      "qué hace cuando tiene un día libre sin compromisos",
+      "su canción infalible para subir el ánimo",
+      "cómo celebra una buena noticia importante",
+      "qué detalle valora más en una amistad o vínculo"
     ];
-    const OPTS_DIAG = [
-      "Ni me inmuto, sigo con mi vida",
-      "Lo veo de reojo y sigo a lo mío",
-      "Sonrío un poco y contesto normal",
-      "Releo el mensaje dos veces antes de responder",
-      "Analizo cada letra con lupa y me acelero"
+    const KNOW_FRM = [
+      "Si te preguntan ahora mismo por {T} de «{X}», ¿qué respondes?",
+      "En un examen sorpresa sobre {T} de «{X}», ¿qué nivel tienes?",
+      "Cuando sale el tema de {T} de «{X}» en una charla, tú…",
+      "Si apostaras tu cena por acertar {T} de «{X}», ¿cómo vas?",
+      "Respecto a {T} de «{X}», ¿qué tan al día estás?",
+      "Si alguien te reta a describir {T} de «{X}» sin dudar, ¿qué pasa?",
+      "En una ronda rápida sobre {T} de «{X}», tú…",
+      "Si dependiera de ti acertar {T} de «{X}» a la primera, ¿cuál es tu nivel?",
+      "En un reto de complicidad sobre {T} de «{X}», ¿cómo te ves?",
+      "Si tuvieras cinco segundos para acertar {T} de «{X}», ¿qué ocurre?"
     ];
-    const OPTS_KNOW = [
-      "Ni idea, tendría que adivinar al azar",
-      "Apenas tengo un vago presentimiento",
-      "Tengo una ligera sospecha pero dudo",
-      "Lo tengo bastante claro con pocos matices",
-      "Lo sé con lujo de detalles y pruebas"
+    const OPTS_DIAG_SETS = [
+      ["Ni me inmuto, sigo con mi vida","Lo veo de reojo y sigo a lo mío","Sonrío un poco y contesto normal","Releo el mensaje dos veces antes de responder","Analizo cada letra con lupa y me acelero"],
+      ["Tardo horas en responder por pereza","Contesto cuando me acuerdo sin prisa","Respondo con un sticker estratégico","Dejo lo que hago para escribir algo ingenioso","Contesto en 0.3 segundos sin respirar"],
+      ["Cambio de tema al instante","Miro de pasada y sigo en mi mundo","Me hago el interesante con naturalidad","Busco señales ocultas en cada detalle","Hago captura y se la mando a mi mejor amistad"],
+      ["Mi pulso sigue plano como una tabla","Noto una ligera chispa que dura dos segundos","Siento mariposas leves pero controlables","Me cuesta disimular la sonrisa el resto del día","Ya estoy planeando nuestra historia mentalmente"],
+      ["Me da exactamente igual su movimiento","Me resulta curioso pero no muevo un dedo","Me pica la curiosidad por saber más","Empiezo a atar cabos y buscar coincidencias","Reorganizo toda mi agenda por si acaso"],
+      ["Cero drama, cero expectativas","Observo en silencio sin mover ficha","Lanzo una indirecta sutil pero elegante","Reviso su perfil varias veces seguidas","Me quedo mirando el chat esperando milagros"],
+      ["Sigo concentrado en mis propios asuntos","Me distraigo un momento pero retomo el foco","Busco una excusa casual para sacar charla","Adapto mis planes para coincidir sin que se note","Pierdo toda dignidad y todo autocontrol"],
+      ["Ni siquiera lo noto hasta el día siguiente","Lo registro mentalmente y sigo adelante","Me alegra el rato y sigo adelante","Le doy vueltas durante toda la tarde","Lo convierto en el evento principal de mi semana"],
+      ["Mantengo mi escudo emocional intacto","Contesto corto para no dar pistas","Ensayo dos respuestas antes de enviar una","Reviso su última conexión cada minuto","Entro en modo detective privado"],
+      ["Actúo con total indiferencia zen","Mantengo la calma con una sonrisa discreta","Le sigo el juego con humor","Siento un vuelco en el estómago al instante","Me tiembla hasta el dedo al escribir"],
+      ["Paso página sin darle importancia","Lo comento por encima y cambio de asunto","Le devuelvo el gesto con naturalidad","Guardo el momento en mi memoria fotográfica","Me ilusiono como en una película romántica"],
+      ["No altera ni un milímetro mi tranquilidad","Me saca una ceja arqueada de curiosidad","Aprovecho para lanzar una broma cómplice","Me quedo pensando qué habrá querido decir","Desactivo todos mis planes por estar disponible"],
+      ["Sigo en mi burbuja sin despeinarme","Lo tomo como un detalle más del día","Me siento halagado pero con los pies en la tierra","Siento una mezcla de nervios y entusiasmo","Mi mente empieza a escribir una novela entera"],
+      ["Reacciono con absoluta neutralidad","Doy una respuesta amable pero distante","Sigo la corriente con chispa y ligereza","Busco prolongar la interacción un rato más","Me quedo enganchado a cada palabra suya"],
+      ["Ni me detengo a pensarlo","Le doy dos segundos de atención y sigo","Lo recibo con buen ánimo y serenidad","Noto cómo me cambia el humor para bien","Se convierte en el centro de mis pensamientos"]
+    ];
+    const OPTS_KNOW_SETS = [
+      ["Ni idea, tendría que adivinar al azar","Apenas tengo un vago presentimiento","Tengo una ligera sospecha pero dudo","Lo tengo bastante claro con pocos matices","Lo sé con lujo de detalles y pruebas"],
+      ["Nunca hemos hablado de eso","Creo que lo mencionó de pasada una vez","Me suena haberlo oído una vez","Lo recuerdo muy bien de nuestras charlas","Lo conozco mejor que su propia familia"],
+      ["Fallaría la pregunta en el primer segundo","Necesitaría varias pistas para acercarme","Acertaría la mitad con un poco de suerte","Clavaría casi todo sin dudar demasiado","Saco matrícula de honor sin pestañear"],
+      ["Me quedo en blanco totalmente","Dudo entre dos opciones muy distintas","Pido comodín del público","Respondo rápido con bastante seguridad","Lo digo antes de que terminen la pregunta"],
+      ["Soy un completo principiante en ese dato","Solo conozco lo más superficial del tema","Voy aprobando por los pelos","Manejo ese detalle con soltura","Tengo doctorado honoris causa en ese tema"],
+      ["Me inventaría una respuesta creativa","Tiraría de intuición pura y dura","Acertaría si me dan tres pistas","Lo acertaría a la primera casi seguro","Lo tengo grabado a fuego en la memoria"],
+      ["Cero pistas, misterio absoluto","Apenas intuyo por dónde van los tiros","Creo recordar algo parecido","Lo tengo confirmado por experiencia propia","Podría escribir una biografía sobre eso"],
+      ["Lanzaría una moneda al aire","Tengo más dudas que certezas","Tengo un 50% de probabilidades","Estoy casi al 90% seguro de la respuesta","Aciertaría incluso con los ojos vendados"],
+      ["Me pillas totalmente fuera de juego","Tendría que hacer memoria un buen rato","Algo me contaron hace tiempo","Lo tengo muy presente en mi radar","Es mi dato favorito sobre esa persona"],
+      ["Necesito estudiar urgentemente","Me falta contexto para asegurar nada","Me defiendo decentemente","Lo domino con bastante precisión","Nivel telepatía absoluta activado"]
     ];
     const APEGO_TOPICS = [
       "Cuando «{X}» te pide algo que choca con tu descanso personal",
@@ -224,15 +296,43 @@
       "Cuando compartes una vulnerabilidad profunda con «{X}»",
       "Si «{X}» solo aparece cuando necesita apoyo o validación",
       "Cuando surge un desacuerdo sobre tiempos y prioridades",
-      "Si sientes el impulso de decir sí a «{X}» por miedo a que se aleje"
+      "Si sientes el impulso de decir sí a «{X}» por miedo a que se aleje",
+      "Cuando «{X}» respeta tus tiempos sin presionarte",
+      "Si percibes ambigüedad en las intenciones de «{X}»",
+      "Cuando quieres expresar una necesidad afectiva sin sonar exigente",
+      "Si «{X}» celebra tus logros personales sin competir",
+      "Cuando evalúas si el esfuerzo emocional está equilibrado",
+      "Si «{X}» te exige disponibilidad inmediata estando ocupado",
+      "Cuando «{X}» te pide opinión sincera sobre algo importante",
+      "Si notas que ocultas lo que piensas para no incomodar a «{X}»",
+      "Cuando «{X}» reconoce un error propio con humildad",
+      "Si tu ánimo depende por completo de cómo te trate «{X}»"
     ];
-    const OPTS_APEGO = [
-      "Cedo por completo y me adapto para evitar cualquier tensión",
-      "Me incomoda, pero callo y lo dejo pasar sin decir nada",
-      "Dudo entre complacer o marcar espacio, y respondo a medias",
-      "Expreso con calma lo que necesito cuidando el tono y el respeto",
-      "Sostengo un límite claro, amable y firme sin culpa ni miedo"
+    const APEGO_FRM = [
+      "¿cómo respondes desde tus límites?",
+      "¿qué postura sueles adoptar?",
+      "¿cómo gestionas tu espacio personal?",
+      "¿qué decisión tomas en ese momento?",
+      "¿cómo actúas cuidando tu bienestar?",
+      "¿qué camino eliges con «{X}»?",
+      "¿cómo sostienes tu equilibrio afectivo?",
+      "¿qué respuesta das desde la calma?",
+      "¿cómo proteges tus acuerdos personales?",
+      "¿qué actitud tomas ante esa situación?"
     ];
+    const OPTS_APEGO_SETS = [
+      ["Cedo por completo y me adapto para evitar tensión","Me incomoda, pero callo y lo dejo pasar","Dudo entre complacer o marcar espacio","Expreso con calma lo que necesito con respeto","Sostengo un límite claro, amable y firme"],
+      ["Me culpo al instante y busco agradar más","Me cierro en silencio esperando que lo note","Lanzo una señal indirecta para ver si reacciona","Abro un diálogo sereno en primera persona","Valido mi emoción y pido reciprocidad real"],
+      ["Renuncio a mis prioridades por sostener el vínculo","Aguanto en silencio aunque sienta desgaste","Negocio un punto intermedio con duda","Equilibro mi disponibilidad con mi autocuidado","Construyo acuerdos mutuos claros y seguros"],
+      ["Postergo mis planes para no decepcionar","Acepto a regañadientes y luego me saturo","Pongo una excusa suave para ganar aire","Explico con honestidad hasta dónde llego hoy","Defiendo mi tiempo personal con calidez"],
+      ["Me vuelvo hipervigilante buscando aprobación","Me retiro emocionalmente para protegerme","Oscilo entre acercarme mucho y distanciarme","Mantengo presencia estable sin perder autonomía","Cultivo una conexión libre y de confianza"],
+      ["Asumo toda la culpa del malentendido","Evito tocar el tema para no incomodar","Menciono el problema por encima sin profundizar","Propongo hablarlo con calma buscando acuerdo","Establezco claridad afectiva sin reproches"],
+      ["Me adapto aunque vaya contra mis valores","Guardo silencio por dentro pareciendo tranquilo","Pido tiempo para pensar antes de responder","Comparto mi punto de vista con empatía","Honro mis límites sabiendo que el afecto sano los respeta"],
+      ["Busco complacer de inmediato por seguridad","Me desconecto y respondo con monosílabos","Busco un término medio con incertidumbre","Expreso mis deseos con naturalidad","Sostengo el equilibrio entre cercanía e independencia"],
+      ["Sacrifico mi descanso por miedo al alejamiento","Me resigno esperando que cambie solo","Lanzo comentarios sutiles esperando respuesta","Pido reciprocidad de forma directa y amable","Elijo vínculos donde el cuidado sea mutuo"],
+      ["Dejo todo pendiente de su reacción","Levanto una barrera fría de antemano","Dudo sobre si hablar o dejarlo pasar","Valido lo que siento sin dramatizar","Actúo desde la seguridad y el respeto propio"]
+    ];
+    const MODS_OPT = ["al instante","sin pensarlo","con serenidad","en el momento","con sinceridad","sin perder calma","con naturalidad","desde mi intuición","con claridad","sin dudarlo","en silencio","con firmeza","con tacto","con equilibrio","desde mi criterio"];
     const HITS_BASE = ["Corona de Oro","Lluvia de Estrellas Áureas","Destello Diamante","Aura Imperial","Onda Sísmica Dorada","Corazones de Oro Puro","Salto Triunfal","Fuegos Artificiales Áureos","Órbita Solar","Giro de Victoria","Rayos del Olimpo","Escudo Invicto","Relámpago Dorado","Constelación Perfecta","Pulso Supernova","Lazo de Gala","Brillo Fénix","Anillos de Saturno","Chispa Alquímica","Sello Real","Cascada de Monedas","Vórtice Estelar"];
     const HITS = ["Imperial","Celestial","Supremo","Radiante","Infinito"].flatMap(m => HITS_BASE.map(b => b + " · " + m));
     const MISSES_BASE = ["Temblor Sísmico","Nube de Tormenta","Reloj de Arena Roto","Espiral de Mareo","Gota Fría Gigante","Rayo Carmesí","Grieta en el Cristal","Humo de Cortocircuito","Caída en Picado","Alarma Roja","Cadenas de Duda","Viento Helado","Interferencia Estática","Signos de Interrogación","Fantasmas del Despiste","Sombra Eclipse","Chispas de Error","Remolino Confuso","Péndulo Roto","Niebla Densa","Fragmentos Dispersos","Torbellino Oscuro"];
@@ -257,7 +357,7 @@
       { id: "escapadas", label: "Escapadas y aventuras", pts: 30, freq: 659.25 },
       { id: "intimidad", label: "Momentos de intimidad", pts: 40, freq: 783.99 }
     ];
-    let state = { screen: "inicio", name: INIT.personName || "M", gender: INIT.gender === "mujer" ? "mujer" : "hombre", mode: INIT.mode || "diagnostico", modeChosen: false, total: INIT.questionCount || 15, accent: INIT.accentTheme || "oro", customColor: "", sound: true, step: 0, scores: [], seed: 1, animCount: 0, lastKind: "", fbKind: "sugerencia", skin: INIT.skinTone || "calido", hair: INIT.hairTone || "azabache", hat: INIT.headwear || "ninguno", glasses: INIT.glasses || "ninguna", expr: INIT.expressionMode || "dinamica", outfit: INIT.outfitColor || "obsidiana", exp: { miradas: 2, citas: 1, besos: 0, confesiones: 1, noches: 0, escapadas: 0, intimidad: 0 } };
+    let state = { screen: "inicio", name: INIT.personName || "M", gender: INIT.gender === "mujer" ? "mujer" : "hombre", mode: INIT.mode || "diagnostico", modeChosen: false, total: INIT.questionCount || 15, accent: INIT.accentTheme || "oro", customColor: "", sound: true, step: 0, scores: [], seed: Math.floor(Math.random() * 4500), animCount: 0, lastKind: "", fbKind: "sugerencia", skin: INIT.skinTone || "calido", hair: INIT.hairTone || "azabache", hat: INIT.headwear || "ninguno", glasses: INIT.glasses || "ninguna", expr: INIT.expressionMode || "dinamica", outfit: INIT.outfitColor || "obsidiana", exp: { miradas: 2, citas: 1, besos: 0, confesiones: 1, noches: 0, escapadas: 0, intimidad: 0 } };
     function playTone(optIndex) {
       if (!state.sound) return;
       try {
@@ -437,14 +537,25 @@
         });
       } else if (state.step < state.total) {
         qProgress.textContent = "Pregunta " + (state.step + 1) + "/" + state.total;
-        const bankLen = state.mode === "diagnostico" ? TRIGGERS.length : state.mode === "conoces" ? KNOW_TOPICS.length : APEGO_TOPICS.length;
-        const idx = (state.step + state.seed) % bankLen;
+        const qCode = state.step * 293 + state.seed;
+        const tIdx = qCode % TRIGGERS.length;
+        const cIdx = Math.floor(qCode / TRIGGERS.length) % DIAG_CTX.length;
+        const kIdx = qCode % KNOW_TOPICS.length;
+        const kfIdx = Math.floor(qCode / KNOW_TOPICS.length) % KNOW_FRM.length;
+        const aIdx = qCode % APEGO_TOPICS.length;
+        const afIdx = Math.floor(qCode / APEGO_TOPICS.length) % APEGO_FRM.length;
         qPrompt.textContent = state.mode === "diagnostico"
-          ? TRIGGERS[idx].replace(/\{X\}/g, state.name) + ", ¿qué haces?"
+          ? (TRIGGERS[tIdx] + " " + DIAG_CTX[cIdx] + ", ¿qué haces?").replace(/\{X\}/g, state.name)
           : state.mode === "conoces"
-          ? "Si te preguntan ahora mismo por " + KNOW_TOPICS[idx] + " de «" + state.name + "», ¿qué respondes?"
-          : APEGO_TOPICS[idx].replace(/\{X\}/g, state.name) + ", ¿cómo respondes desde tus límites?";
-        const opts = state.mode === "diagnostico" ? OPTS_DIAG : state.mode === "conoces" ? OPTS_KNOW : OPTS_APEGO;
+          ? KNOW_FRM[kfIdx].replace(/\{T\}/g, KNOW_TOPICS[kIdx]).replace(/\{X\}/g, state.name)
+          : (APEGO_TOPICS[aIdx] + ", " + APEGO_FRM[afIdx]).replace(/\{X\}/g, state.name);
+        const modTxt = MODS_OPT[Math.floor(qCode / 7) % MODS_OPT.length];
+        const baseOpts = state.mode === "diagnostico"
+          ? OPTS_DIAG_SETS[Math.floor(qCode / 11) % OPTS_DIAG_SETS.length]
+          : state.mode === "conoces"
+          ? OPTS_KNOW_SETS[Math.floor(qCode / 11) % OPTS_KNOW_SETS.length]
+          : OPTS_APEGO_SETS[Math.floor(qCode / 11) % OPTS_APEGO_SETS.length];
+        const opts = baseOpts.map(o => o + " (" + modTxt + ")");
         opts.forEach((txt, i) => {
           const btn = document.createElement("div");
           btn.setAttribute("role", "button");
@@ -543,7 +654,7 @@
     document.getElementById("toggleModeBtn").onclick = toggleMode;
     document.getElementById("sideArrowBtn").onclick = toggleMode;
     document.getElementById("soundBtn").onclick = () => { state.sound = !state.sound; document.getElementById("soundBtn").textContent = "Sonido: " + (state.sound ? "Activo" : "Silencio"); };
-    document.getElementById("resetBtn").onclick = () => { state.step = 0; state.scores = []; state.seed++; state.lastKind = ""; render(); };
+    document.getElementById("resetBtn").onclick = () => { state.step = 0; state.scores = []; state.seed = (state.seed + Math.floor(Math.random() * 997) + 137) % 4500; state.lastKind = ""; render(); };
     const nameEl = document.createElement("in" + "put");
     nameEl.className = "name-input";
     nameEl.maxLength = 14;
