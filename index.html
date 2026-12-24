@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oráculo Expresivo · Y</title>
+  <title>Oráculo Expresivo · M</title>
   <style>
     :root { --bg: #040406; --card: #0c0c11; --gold: #f5c542; --gold-dim: #d4af37; --text: #f8f5ec; --muted: #cfc6b0; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
@@ -67,7 +67,7 @@
 <body>
   <div id="flashOverlay" class="flash-overlay"></div>
     <header>
-      <div class="brand">✦ ORÁCULO EXPRESIVO · «<span id="hdrName">Y</span>»</div>
+      <div class="brand">✦ ORÁCULO EXPRESIVO · «<span id="hdrName">M</span>»</div>
       <nav>
         <div id="navInicioBtn" role="button" tabindex="0" class="nav-pill active">Inicio</div>
         <div id="navPersBtn" role="button" tabindex="0" class="nav-pill">Personalizar Personaje</div>
@@ -76,7 +76,7 @@
     </header>
     <div id="pageInicio">
     <section id="bienvenida" className="hero">
-      <h1>Bienvenido a tu espacio sobre <span id="heroName">«Y»</span></h1>
+      <h1>Bienvenido a tu espacio sobre <span id="heroName">«M»</span></h1>
       <div className="controls" style="margin-top:14px;">
         <div id="openPersBtn" role="button" tabindex="0" class="btn primary">✦ Personalizar Personaje y Ver 6 Caras</div>
         <div id="startDiagBtn" role="button" tabindex="0" class="btn primary">▶ Modo 1: Diagnóstico (15 Preguntas)</div>
@@ -139,6 +139,7 @@
           <label class="color-picker-wrap">Color libre: <span id="freeColorBox"></span></label>
           <div id="btnSkin" role="button" tabindex="0" class="chip-btn">Piel: Cálido</div>
           <div id="btnHair" role="button" tabindex="0" class="chip-btn">Pelo: Azabache</div>
+          <div id="btnHairStyle" role="button" tabindex="0" class="chip-btn">Peinado: Melena ondulada</div>
           <div id="btnHat" role="button" tabindex="0" class="chip-btn">Gorra/Sombrero: Ninguno</div>
           <div id="btnGlasses" role="button" tabindex="0" class="chip-btn">Gafas: Ninguna</div>
           <div id="btnExpr" role="button" tabindex="0" class="chip-btn">Expresión: Dinámica extrema</div>
@@ -163,7 +164,7 @@
             <div class="trail-dots"><span></span><span></span></div>
           </div>
           <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
-            <div id="cloudBox" class="cloud">Y</div>
+            <div id="cloudBox" class="cloud">M</div>
             <p id="animBanner" style="color:var(--muted);font-size:12px;text-align:center;max-width:270px;">220 animaciones únicas y sonidos distintos en cada respuesta.</p>
           </div>
         </div>
@@ -185,7 +186,7 @@
       </section>
       <section id="diagnostico" class="card">
         <div class="controls" style="justify-content:space-between;">
-          <h2 id="diagTitle">Diagnóstico dinámico de 5 líneas para «Y»</h2>
+          <h2 id="diagTitle">Diagnóstico dinámico de 5 líneas para «M»</h2>
           <div id="waShareBtn" role="button" tabindex="0" class="btn primary">Compartir por WhatsApp</div>
         </div>
         <ol id="diagLines"></ol>
@@ -197,7 +198,7 @@
     <span>Abecedario A–Z + Ñ · 6 Niveles Emocionales · 220 Animaciones</span>
   </footer>
   <script>
-    const INIT = {"personName":"Y","gender":"hombre","style":"urbano","relation":"crush","mode":"diagnostico","questionCount":15,"difficulty":"equilibrado","accentTheme":"oro","skinTone":"calido","hairTone":"azabache","hairStyle":"ondas","headwear":"ninguno","glasses":"ninguna","expressionMode":"dinamica","outfitColor":"obsidiana","cloudBorder":"clasico","eyeColor":"dorado","accessory":"ninguno"};
+    const INIT = {"personName":"M","gender":"hombre","style":"urbano","relation":"crush","mode":"diagnostico","questionCount":15,"difficulty":"equilibrado","accentTheme":"oro","skinTone":"calido","hairTone":"azabache","hairStyle":"ondas","headwear":"ninguno","glasses":"ninguna","expressionMode":"dinamica","outfitColor":"obsidiana","cloudBorder":"clasico","eyeColor":"dorado","accessory":"ninguno"};
     const ALPHABET = ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","Ñ","O","P","Q","R","S","T","U","V","W","X","Y","Z"];
     const TRIGGERS = [
       "Cuando «{X}» aparece en línea a las 2 de la madrugada",
@@ -383,7 +384,7 @@
       { id: "celos", label: "Escenas de celos", pts: 15, freq: 440.0 },
       { id: "confesiones", label: "Confesiones sin filtro", pts: 20, freq: 523.25 }
     ];
-    let state = { screen: "inicio", name: INIT.personName || "M", gender: INIT.gender === "mujer" ? "mujer" : "hombre", mode: INIT.mode || "diagnostico", modeChosen: false, total: INIT.questionCount || 15, accent: INIT.accentTheme || "oro", customColor: "", sound: true, step: 0, scores: [], seed: Math.floor(Math.random() * 4500), animCount: 0, lastKind: "", fbKind: "sugerencia", skin: INIT.skinTone || "calido", hair: INIT.hairTone || "azabache", hat: INIT.headwear || "ninguno", glasses: INIT.glasses || "ninguna", expr: INIT.expressionMode || "dinamica", outfit: INIT.outfitColor || "obsidiana", exp: { miradas: 2, citas: 1, besos: 0, noches: 0, intimidad: 0, escapadas: 0, celos: 0, confesiones: 1 } };
+    let state = { screen: "inicio", name: INIT.personName || "M", gender: INIT.gender === "mujer" ? "mujer" : "hombre", mode: INIT.mode || "diagnostico", modeChosen: false, total: INIT.questionCount || 15, accent: INIT.accentTheme || "oro", customColor: "", sound: true, step: 0, scores: [], seed: Math.floor(Math.random() * 4500), animCount: 0, lastKind: "", fbKind: "sugerencia", skin: INIT.skinTone || "calido", hair: INIT.hairTone || "azabache", hairStyle: INIT.hairStyle || "ondas", hat: INIT.headwear || "ninguno", glasses: INIT.glasses || "ninguna", expr: INIT.expressionMode || "dinamica", outfit: INIT.outfitColor || "obsidiana", exp: { miradas: 2, citas: 1, besos: 0, noches: 0, intimidad: 0, escapadas: 0, celos: 0, confesiones: 1 } };
     function playTone(optIndex) {
       if (!state.sound) return;
       try {
@@ -478,18 +479,40 @@
       if (state.lastKind === "miss") {
         extraSvg += '<path d="M34 74 Q29 94 34 104 Q39 94 34 74 Z" fill="#38bdf8"/><path d="M94 74 Q89 94 94 104 Q99 94 94 74 Z" fill="#38bdf8"/>';
       }
-      const hairFrontSvg = state.gender === "mujer"
-        ? '<path d="M24 58 C20 20 108 20 104 58 C94 42 74 34 64 46 C54 34 34 42 24 58 Z" fill="' + hair + '"/>'
-        : '<path d="M25 56 C22 22 106 22 103 56 C90 36 38 36 25 56 Z" fill="' + hair + '"/>';
-      const hairBackSvg = state.gender === "mujer"
-        ? '<path d="M22 52 Q16 105 32 126 L96 126 Q112 105 106 52 Z" fill="' + hair + '"/>'
-        : '';
+      const hs = state.hairStyle || "ondas";
+      let hairBackSvg = "";
+      if (hs === "mono_alto") {
+        hairBackSvg = '<circle cx="64" cy="14" r="20" fill="' + hair + '"/>';
+      } else if (hs === "coletas") {
+        hairBackSvg = '<ellipse cx="21" cy="64" rx="12" ry="32" transform="rotate(14 21 64)" fill="' + hair + '"/><ellipse cx="107" cy="64" rx="12" ry="32" transform="rotate(-14 107 64)" fill="' + hair + '"/>';
+      } else if (hs === "coleta") {
+        hairBackSvg = '<path d="M 48 16 Q 64 -8 80 16 L 88 44 Q 64 32 40 44 Z" fill="' + hair + '"/>';
+      } else if (hs === "afro") {
+        hairBackSvg = '<circle cx="64" cy="48" r="54" fill="' + hair + '"/>';
+      } else if (hs === "lacio_largo" || hs === "ondas" || hs === "rizos" || state.gender === "mujer") {
+        hairBackSvg = '<path d="M 18 48 Q 12 110 28 134 L 100 134 Q 116 110 110 48 C 102 10 26 10 18 48 Z" fill="' + hair + '"/>';
+      }
+      const crownCap = '<path d="M 22 64 C 19 8 109 8 106 64 C 93 42 35 42 22 64 Z" fill="' + hair + '"/>';
+      let hairFrontSvg = crownCap;
+      if (hs === "flequillo") {
+        hairFrontSvg = '<path d="M 22 64 C 19 8 109 8 106 64 L 102 44 L 26 44 Z" fill="' + hair + '"/>';
+      } else if (hs === "anime") {
+        hairFrontSvg = '<path d="M 21 64 C 18 8 110 8 107 64 L 93 39 L 83 54 L 69 37 L 60 56 L 45 38 L 33 54 Z" fill="' + hair + '"/>';
+      } else if (hs === "afro") {
+        hairFrontSvg = '<path d="M 20 62 C 16 6 112 6 108 62 C 93 38 35 38 20 62 Z" fill="' + hair + '"/><circle cx="33" cy="21" r="15" fill="' + hair + '"/><circle cx="64" cy="15" r="17" fill="' + hair + '"/><circle cx="95" cy="21" r="15" fill="' + hair + '"/>';
+      } else if (hs === "degradado" || hs === "rapado") {
+        hairFrontSvg = '<path d="M 23 54 C 21 10 107 10 105 54 C 89 34 39 34 23 54 Z" fill="' + hair + '"/>';
+      } else if (hs === "lacio_largo" || hs === "lacio") {
+        hairFrontSvg = '<path d="M 22 66 C 19 8 109 8 106 66 L 98 118 L 89 118 L 91 46 Q 64 36 37 46 L 39 118 L 30 118 Z" fill="' + hair + '"/>';
+      } else if (hs === "ondas" || hs === "rizos") {
+        hairFrontSvg = '<path d="M 21 66 C 18 8 110 8 107 66 C 95 45 75 36 64 46 C 53 36 33 45 21 66 Z" fill="' + hair + '"/>';
+      }
       const svgHtml =
         hairBackSvg +
         '<rect x="52" y="96" width="24" height="22" rx="7" fill="' + skin + '"/>' +
-        '<path d="M16 146 C20 116 42 112 64 112 C86 112 108 116 112 146 Z" fill="' + outfit[0] + '" stroke="' + cPrimary + '" stroke-width="2.2"/>' +
+        '<path d="M 16 146 C 20 116 42 112 64 112 C 86 112 108 116 112 146 Z" fill="' + outfit[0] + '" stroke="' + cPrimary + '" stroke-width="2.2"/>' +
         '<circle cx="24" cy="68" r="8" fill="' + skin + '"/><circle cx="104" cy="68" r="8" fill="' + skin + '"/>' +
-        '<ellipse cx="64" cy="64" rx="38" ry="41" fill="' + skin + '" stroke="' + cPrimary + '" stroke-width="1.8"/>' +
+        '<ellipse cx="64" cy="65" rx="38" ry="40" fill="' + skin + '" stroke="' + cPrimary + '" stroke-width="1.8"/>' +
         hairFrontSvg +
         hatSvg +
         '<ellipse cx="38" cy="77" rx="11" ry="6" fill="' + (mood === "disgust" ? "#84cc16" : "#fb7185") + '" fill-opacity="0.55"/>' +
@@ -646,6 +669,7 @@
     }
     const SKIN_LIST = [["porcelana","Porcelana"],["claro","Marfil"],["calido","Cálido"],["dorado","Dorado"],["trigueno","Trigueño"],["canela","Canela"],["oscuro","Ébano"]];
     const HAIR_LIST = [["azabache","Azabache"],["castano","Castaño"],["rubio","Rubio"],["platino","Platino"],["cobrizo","Cobrizo"],["fantasia","Magenta"]];
+    const HAIRSTYLE_LIST = [["ondas","Melena ondulada"],["rizos","Rizos con volumen"],["afro","Rizos afro"],["lacio","Lacio pulido"],["lacio_largo","Lacio largo"],["flequillo","Flequillo recto"],["coleta","Coleta alta"],["coletas","Coletas dobles"],["mono_alto","Moño alto"],["anime","Despeinado anime"],["degradado","Degradado moderno"],["rapado","Corte fade"]];
     const HAT_LIST = [["ninguno","Ninguno"],["gorra","Gorra"],["corona","Corona"]];
     const GLASSES_LIST = [["ninguna","Ninguna"],["redondas","Redondas"],["rectangulares","Ejecutivas"],["sol","Sol negras"]];
     const EXPR_LIST = [["dinamica","Dinámica extrema"],["disgust","1. Asco"],["sonrisa","2. Cae bien"],["enamorado","3. Amor"],["sorpresa","4. Obsesión"],["misterio","5. Obsesión extrema"],["dependence","6. Dependencia"],["picaro","Guiño teatral"]];
@@ -739,6 +763,7 @@
       document.getElementById("btnAccent").textContent = "Acento: " + (ACCENTS.find(x => x[0] === state.accent)?.[1] || "Oro Imperial");
       document.getElementById("btnSkin").textContent = "Piel: " + (SKIN_LIST.find(x => x[0] === state.skin)?.[1] || "Cálido");
       document.getElementById("btnHair").textContent = "Pelo: " + (HAIR_LIST.find(x => x[0] === state.hair)?.[1] || "Azabache");
+      document.getElementById("btnHairStyle").textContent = "Peinado: " + (HAIRSTYLE_LIST.find(x => x[0] === state.hairStyle)?.[1] || "Melena ondulada");
       document.getElementById("btnHat").textContent = "Gorra/Sombrero: " + (HAT_LIST.find(x => x[0] === state.hat)?.[1] || "Ninguno");
       document.getElementById("btnGlasses").textContent = "Gafas: " + (GLASSES_LIST.find(x => x[0] === state.glasses)?.[1] || "Ninguna");
       document.getElementById("btnExpr").textContent = "Expresión: " + (EXPR_LIST.find(x => x[0] === state.expr)?.[1] || "Dinámica extrema");
@@ -747,6 +772,7 @@
     document.getElementById("btnAccent").onclick = () => { state.customColor = ""; const i = (ACCENTS.findIndex(x => x[0] === state.accent) + 1) % ACCENTS.length; state.accent = ACCENTS[i][0]; syncLabels(); render(); };
     document.getElementById("btnSkin").onclick = () => { const i = (SKIN_LIST.findIndex(x => x[0] === state.skin) + 1) % SKIN_LIST.length; state.skin = SKIN_LIST[i][0]; syncLabels(); render(); };
     document.getElementById("btnHair").onclick = () => { const i = (HAIR_LIST.findIndex(x => x[0] === state.hair) + 1) % HAIR_LIST.length; state.hair = HAIR_LIST[i][0]; syncLabels(); render(); };
+    document.getElementById("btnHairStyle").onclick = () => { const i = (HAIRSTYLE_LIST.findIndex(x => x[0] === state.hairStyle) + 1) % HAIRSTYLE_LIST.length; state.hairStyle = HAIRSTYLE_LIST[i][0]; syncLabels(); render(); };
     document.getElementById("btnHat").onclick = () => { const i = (HAT_LIST.findIndex(x => x[0] === state.hat) + 1) % HAT_LIST.length; state.hat = HAT_LIST[i][0]; syncLabels(); render(); };
     document.getElementById("btnGlasses").onclick = () => { const i = (GLASSES_LIST.findIndex(x => x[0] === state.glasses) + 1) % GLASSES_LIST.length; state.glasses = GLASSES_LIST[i][0]; syncLabels(); render(); };
     document.getElementById("btnExpr").onclick = () => { const i = (EXPR_LIST.findIndex(x => x[0] === state.expr) + 1) % EXPR_LIST.length; state.expr = EXPR_LIST[i][0]; syncLabels(); render(); };
