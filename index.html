@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oráculo Expresivo · M</title>
+  <title>Oráculo Expresivo · Y</title>
   <style>
     :root { --bg: #040406; --card: #0c0c11; --gold: #f5c542; --gold-dim: #d4af37; --text: #f8f5ec; --muted: #cfc6b0; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
@@ -67,18 +67,18 @@
 <body>
   <div id="flashOverlay" class="flash-overlay"></div>
     <header>
-      <div class="brand">✦ ORÁCULO EXPRESIVO · «<span id="hdrName">M</span>»</div>
+      <div class="brand">✦ ORÁCULO EXPRESIVO · «<span id="hdrName">Y</span>»</div>
       <nav>
-        <div id="navInicioBtn" role="button" tabindex="0" class="nav-pill active">Página 1 · Inicio y Personalización</div>
-        <div id="navTestBtn" role="button" tabindex="0" class="nav-pill">Página 2 · Tipo Test y Reacciones</div>
+        <div id="navInicioBtn" role="button" tabindex="0" class="nav-pill active">Inicio</div>
+        <div id="navPersBtn" role="button" tabindex="0" class="nav-pill">Personalizar Personaje</div>
+        <div id="navTestBtn" role="button" tabindex="0" class="nav-pill">Tipo Test</div>
       </nav>
     </header>
     <div id="pageInicio">
     <section id="bienvenida" className="hero">
-      <span className="pill">Página 1 de Inicio · Personalización Total del Avatar (Hombre / Mujer), Color y Abecedario A–Z + Ñ</span>
-      <h1>Elige modo de juego o personaliza todo sobre <span id="heroName">«M»</span></h1>
-      <p>Configura tu personaje, el género (Hombre o Mujer), el color de acento y el abecedario español A–Z más Ñ, comparte la app, envía sugerencias o reportes al creador y elige tu modo de juego obligatorio para pasar a la Página 2 del Tipo Test.</p>
+      <h1>Bienvenido a tu espacio sobre <span id="heroName">«Y»</span></h1>
       <div className="controls" style="margin-top:14px;">
+        <div id="openPersBtn" role="button" tabindex="0" class="btn primary">✦ Personalizar Personaje y Ver 6 Caras</div>
         <div id="startDiagBtn" role="button" tabindex="0" class="btn primary">▶ Modo 1: Diagnóstico (15 Preguntas)</div>
         <div id="startKnowBtn" role="button" tabindex="0" class="btn">⚡ Modo 2: ¿Qué tanto lo conoces? (15)</div>
         <div id="startApegoBtn" role="button" tabindex="0" class="btn">🧭 Modo 3: Mapa de Tu Apego y Límites Sanos (15)</div>
@@ -88,9 +88,45 @@
       </div>
     </section>
     <main>
-      <section id="abecedario" class="card">
+      <section id="buzon" class="card">
         <div class="controls" style="justify-content: space-between;">
-          <h2>1. Abecedario (A–Z, Ñ), Género (Hombre/Mujer), Color y Avatar Exagerado</h2>
+          <h2>Buzón Directo de Sugerencias y Reporte de Errores (Yirehvillarreyna450@gmail.com)</h2>
+          <div id="fbTypeBtn" role="button" tabindex="0" class="chip-btn">Tipo: Sugerencia</div>
+        </div>
+        <textarea id="fbText" class="fb-area" rows="3" placeholder="Escribe aquí tu sugerencia o el error detectado…"></textarea>
+        <div class="controls">
+          <div id="fbSendBtn" role="button" tabindex="0" class="btn primary">Enviar directamente a Yirehvillarreyna450@gmail.com</div>
+          <span id="fbStatus" style="font-size:12px;color:var(--muted);"></span>
+        </div>
+      </section>
+    </main>
+    </div>
+    <div id="pagePersonalizar" style="display:none;">
+    <main>
+      <section class="card">
+        <div class="controls" style="justify-content: space-between;">
+          <h2>Estudio de Personalización del Personaje y Vista Previa de las 6 Caras</h2>
+          <div id="backFromPersBtn" role="button" tabindex="0" class="btn">← Volver a Inicio</div>
+        </div>
+        <div class="stage">
+          <div class="stage-badge"><span class="dot"></span><span id="persStageBadge">Vista previa en vivo · 6 Expresiones Exageradas</span></div>
+          <div class="avatar-wrap">
+            <svg id="persAvatarSvg" width="154" height="174" viewBox="0 0 128 148" aria-label="Vista previa interactiva del personaje"></svg>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;max-width:360px;">
+            <p style="font-size:13px;color:var(--gold);font-weight:600;">Pulsa cada una de las 6 caras para animarla:</p>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
+              <div id="prevFace1" role="button" tabindex="0" class="chip-btn">1. Asco</div>
+              <div id="prevFace2" role="button" tabindex="0" class="chip-btn">2. Cae bien</div>
+              <div id="prevFace3" role="button" tabindex="0" class="chip-btn">3. Amor</div>
+              <div id="prevFace4" role="button" tabindex="0" class="chip-btn">4. Obsesión</div>
+              <div id="prevFace5" role="button" tabindex="0" class="chip-btn">5. Obs. extrema</div>
+              <div id="prevFace6" role="button" tabindex="0" class="chip-btn">6. Dependencia</div>
+            </div>
+          </div>
+        </div>
+        <div class="controls" style="justify-content: space-between;">
+          <span style="font-size:13px;color:var(--gold);font-weight:600;">Rasgos, Género (Hombre/Mujer), Color y Abecedario (A–Z, Ñ)</span>
           <div class="controls">
             <div id="nameInputBox"></div>
             <div id="soundBtn" role="button" tabindex="0" class="btn">Sonido: Activo</div>
@@ -110,17 +146,6 @@
         </div>
         <div id="alphaGrid" class="alpha"></div>
       </section>
-      <section id="buzon" class="card">
-        <div class="controls" style="justify-content: space-between;">
-          <h2>2. Reportar Error o Sugerencia Directamente en Inicio</h2>
-          <div id="fbTypeBtn" role="button" tabindex="0" class="chip-btn">Tipo: Sugerencia</div>
-        </div>
-        <textarea id="fbText" class="fb-area" rows="3" placeholder="Escribe aquí tu sugerencia o el error detectado…"></textarea>
-        <div class="controls">
-          <div id="fbSendBtn" role="button" tabindex="0" class="btn primary">Enviar / Copiar reporte para el creador</div>
-          <span id="fbStatus" style="font-size:12px;color:var(--muted);"></span>
-        </div>
-      </section>
     </main>
     </div>
     <div id="pageTest" style="display:none;">
@@ -138,7 +163,7 @@
             <div class="trail-dots"><span></span><span></span></div>
           </div>
           <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
-            <div id="cloudBox" class="cloud">M</div>
+            <div id="cloudBox" class="cloud">Y</div>
             <p id="animBanner" style="color:var(--muted);font-size:12px;text-align:center;max-width:270px;">220 animaciones únicas y sonidos distintos en cada respuesta.</p>
           </div>
         </div>
@@ -160,7 +185,7 @@
       </section>
       <section id="diagnostico" class="card">
         <div class="controls" style="justify-content:space-between;">
-          <h2 id="diagTitle">Diagnóstico dinámico de 5 líneas para «M»</h2>
+          <h2 id="diagTitle">Diagnóstico dinámico de 5 líneas para «Y»</h2>
           <div id="waShareBtn" role="button" tabindex="0" class="btn primary">Compartir por WhatsApp</div>
         </div>
         <ol id="diagLines"></ol>
@@ -172,7 +197,7 @@
     <span>Abecedario A–Z + Ñ · 6 Niveles Emocionales · 220 Animaciones</span>
   </footer>
   <script>
-    const INIT = {"personName":"M","gender":"hombre","style":"urbano","relation":"crush","mode":"diagnostico","questionCount":15,"difficulty":"equilibrado","accentTheme":"oro","skinTone":"calido","hairTone":"azabache","hairStyle":"ondas","headwear":"ninguno","glasses":"ninguna","expressionMode":"dinamica","outfitColor":"obsidiana","cloudBorder":"clasico","eyeColor":"dorado","accessory":"ninguno"};
+    const INIT = {"personName":"Y","gender":"hombre","style":"urbano","relation":"crush","mode":"diagnostico","questionCount":15,"difficulty":"equilibrado","accentTheme":"oro","skinTone":"calido","hairTone":"azabache","hairStyle":"ondas","headwear":"ninguno","glasses":"ninguna","expressionMode":"dinamica","outfitColor":"obsidiana","cloudBorder":"clasico","eyeColor":"dorado","accessory":"ninguno"};
     const ALPHABET = ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","Ñ","O","P","Q","R","S","T","U","V","W","X","Y","Z"];
     const TRIGGERS = [
       "Cuando «{X}» aparece en línea a las 2 de la madrugada",
@@ -349,15 +374,16 @@
     const HAIR_MAP = { azabache: "#14141c", castano: "#4a2518", rubio: "#d4a24c", platino: "#e5e7eb", cobrizo: "#9a3412", fantasia: "#db2777" };
     const OUTFIT_MAP = { obsidiana: ["#121217","#f5c542"], esmeralda: ["#0d2b22","#d4af37"], carmesi: ["#2e1018","#f5c542"], zafiro: ["#101e36","#fde047"], amatista: ["#231233","#f5c542"], marfil: ["#f4efe4","#b8860b"] };
     const EXP_LIST = [
-      { id: "miradas", label: "Miradas cómplices", pts: 5, freq: 329.63 },
-      { id: "citas", label: "Citas y encuentros", pts: 15, freq: 392.0 },
-      { id: "besos", label: "Besos dados", pts: 12, freq: 493.88 },
-      { id: "confesiones", label: "Confesiones de madrugada", pts: 18, freq: 523.25 },
-      { id: "noches", label: "Noches juntos", pts: 25, freq: 587.33 },
-      { id: "escapadas", label: "Escapadas y aventuras", pts: 30, freq: 659.25 },
-      { id: "intimidad", label: "Momentos de intimidad", pts: 40, freq: 783.99 }
+      { id: "miradas", label: "Miradas cómplices", pts: 6, freq: 329.63 },
+      { id: "citas", label: "Citas y encuentros", pts: 16, freq: 392.0 },
+      { id: "besos", label: "Cantidad de besos", pts: 14, freq: 493.88 },
+      { id: "noches", label: "Noches juntos", pts: 28, freq: 587.33 },
+      { id: "intimidad", label: "Intimidad y piel", pts: 45, freq: 783.99 },
+      { id: "escapadas", label: "Escapadas y aventuras", pts: 32, freq: 659.25 },
+      { id: "celos", label: "Escenas de celos", pts: 15, freq: 440.0 },
+      { id: "confesiones", label: "Confesiones sin filtro", pts: 20, freq: 523.25 }
     ];
-    let state = { screen: "inicio", name: INIT.personName || "M", gender: INIT.gender === "mujer" ? "mujer" : "hombre", mode: INIT.mode || "diagnostico", modeChosen: false, total: INIT.questionCount || 15, accent: INIT.accentTheme || "oro", customColor: "", sound: true, step: 0, scores: [], seed: Math.floor(Math.random() * 4500), animCount: 0, lastKind: "", fbKind: "sugerencia", skin: INIT.skinTone || "calido", hair: INIT.hairTone || "azabache", hat: INIT.headwear || "ninguno", glasses: INIT.glasses || "ninguna", expr: INIT.expressionMode || "dinamica", outfit: INIT.outfitColor || "obsidiana", exp: { miradas: 2, citas: 1, besos: 0, confesiones: 1, noches: 0, escapadas: 0, intimidad: 0 } };
+    let state = { screen: "inicio", name: INIT.personName || "M", gender: INIT.gender === "mujer" ? "mujer" : "hombre", mode: INIT.mode || "diagnostico", modeChosen: false, total: INIT.questionCount || 15, accent: INIT.accentTheme || "oro", customColor: "", sound: true, step: 0, scores: [], seed: Math.floor(Math.random() * 4500), animCount: 0, lastKind: "", fbKind: "sugerencia", skin: INIT.skinTone || "calido", hair: INIT.hairTone || "azabache", hat: INIT.headwear || "ninguno", glasses: INIT.glasses || "ninguna", expr: INIT.expressionMode || "dinamica", outfit: INIT.outfitColor || "obsidiana", exp: { miradas: 2, citas: 1, besos: 0, noches: 0, intimidad: 0, escapadas: 0, celos: 0, confesiones: 1 } };
     function playTone(optIndex) {
       if (!state.sound) return;
       try {
@@ -458,7 +484,7 @@
       const hairBackSvg = state.gender === "mujer"
         ? '<path d="M22 52 Q16 105 32 126 L96 126 Q112 105 106 52 Z" fill="' + hair + '"/>'
         : '';
-      document.getElementById("avatarSvg").innerHTML =
+      const svgHtml =
         hairBackSvg +
         '<rect x="52" y="96" width="24" height="22" rx="7" fill="' + skin + '"/>' +
         '<path d="M16 146 C20 116 42 112 64 112 C86 112 108 116 112 146 Z" fill="' + outfit[0] + '" stroke="' + cPrimary + '" stroke-width="2.2"/>' +
@@ -466,14 +492,19 @@
         '<ellipse cx="64" cy="64" rx="38" ry="41" fill="' + skin + '" stroke="' + cPrimary + '" stroke-width="1.8"/>' +
         hairFrontSvg +
         hatSvg +
-        '<ellipse cx="38" cy="77" rx="11" ry="6" fill="#fb7185" fill-opacity="0.5"/>' +
-        '<ellipse cx="90" cy="77" rx="11" ry="6" fill="#fb7185" fill-opacity="0.5"/>' +
+        '<ellipse cx="38" cy="77" rx="11" ry="6" fill="' + (mood === "disgust" ? "#84cc16" : "#fb7185") + '" fill-opacity="0.55"/>' +
+        '<ellipse cx="90" cy="77" rx="11" ry="6" fill="' + (mood === "disgust" ? "#84cc16" : "#fb7185") + '" fill-opacity="0.55"/>' +
         eyesSvg + glassesSvg + mouthSvg + extraSvg;
+      document.getElementById("avatarSvg").innerHTML = svgHtml;
+      const persEl = document.getElementById("persAvatarSvg");
+      if (persEl) persEl.innerHTML = svgHtml;
     }
     function render() {
       document.getElementById("pageInicio").style.display = state.screen === "inicio" ? "block" : "none";
+      document.getElementById("pagePersonalizar").style.display = state.screen === "personalizar" ? "block" : "none";
       document.getElementById("pageTest").style.display = state.screen === "test" ? "block" : "none";
       document.getElementById("navInicioBtn").className = "nav-pill" + (state.screen === "inicio" ? " active" : "");
+      document.getElementById("navPersBtn").className = "nav-pill" + (state.screen === "personalizar" ? " active" : "");
       document.getElementById("navTestBtn").className = "nav-pill" + (state.screen === "test" ? " active" : "");
       document.getElementById("hdrName").textContent = state.name;
       document.getElementById("heroName").textContent = "«" + state.name + "»";
@@ -617,10 +648,19 @@
     const HAIR_LIST = [["azabache","Azabache"],["castano","Castaño"],["rubio","Rubio"],["platino","Platino"],["cobrizo","Cobrizo"],["fantasia","Magenta"]];
     const HAT_LIST = [["ninguno","Ninguno"],["gorra","Gorra"],["corona","Corona"]];
     const GLASSES_LIST = [["ninguna","Ninguna"],["redondas","Redondas"],["rectangulares","Ejecutivas"],["sol","Sol negras"]];
-    const EXPR_LIST = [["dinamica","Dinámica extrema"],["sonrisa","Euforia"],["enamorado","Corazones"],["picaro","Guiño teatral"],["sorpresa","Ojos desorbitados"],["misterio","Trance hipnótico"]];
+    const EXPR_LIST = [["dinamica","Dinámica extrema"],["disgust","1. Asco"],["sonrisa","2. Cae bien"],["enamorado","3. Amor"],["sorpresa","4. Obsesión"],["misterio","5. Obsesión extrema"],["dependence","6. Dependencia"],["picaro","Guiño teatral"]];
     const OUTFIT_LIST = [["obsidiana","Obsidiana"],["esmeralda","Esmeralda"],["carmesi","Carmesí"],["zafiro","Zafiro"],["amatista","Amatista"],["marfil","Marfil"]];
     const toggleMode = () => { state.mode = state.mode === "diagnostico" ? "conoces" : state.mode === "conoces" ? "apego" : state.mode === "apego" ? "experiencias" : "diagnostico"; state.modeChosen = true; state.step = 0; state.scores = []; state.lastKind = ""; render(); };
     document.getElementById("navInicioBtn").onclick = () => { state.screen = "inicio"; render(); window.scrollTo(0, 0); };
+    document.getElementById("navPersBtn").onclick = () => { state.screen = "personalizar"; playTone(3); render(); window.scrollTo(0, 0); };
+    document.getElementById("openPersBtn").onclick = () => { state.screen = "personalizar"; playTone(3); render(); window.scrollTo(0, 0); };
+    document.getElementById("backFromPersBtn").onclick = () => { state.screen = "inicio"; render(); window.scrollTo(0, 0); };
+    document.getElementById("prevFace1").onclick = () => { state.expr = "disgust"; playTone(0); render(); };
+    document.getElementById("prevFace2").onclick = () => { state.expr = "sonrisa"; playTone(2); render(); };
+    document.getElementById("prevFace3").onclick = () => { state.expr = "enamorado"; playTone(3); render(); };
+    document.getElementById("prevFace4").onclick = () => { state.expr = "sorpresa"; playTone(3); render(); };
+    document.getElementById("prevFace5").onclick = () => { state.expr = "misterio"; playTone(4); render(); };
+    document.getElementById("prevFace6").onclick = () => { state.expr = "dependence"; playTone(4); render(); };
     document.getElementById("navTestBtn").onclick = () => {
       if (!state.modeChosen) {
         alert("Elige primero en la Página 1 de Inicio el modo de juego que deseas iniciar.");
@@ -674,11 +714,25 @@
       const txt = "✦ Oráculo Expresivo sobre «" + state.name + "» (" + avg + "/100): " + document.getElementById("diagLines").innerText;
       window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
     };
-    document.getElementById("fbSendBtn").onclick = () => {
+    document.getElementById("fbSendBtn").onclick = async () => {
       const v = document.getElementById("fbText").value.trim();
       if (!v) { document.getElementById("fbStatus").textContent = "Escribe primero tu mensaje."; return; }
+      document.getElementById("fbStatus").textContent = "Enviando directamente a Yirehvillarreyna450@gmail.com…";
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/Yirehvillarreyna450@gmail.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({ _subject: "[Oráculo Expresivo] " + state.fbKind, _captcha: "false", Tipo: state.fbKind, Personaje: state.name, Mensaje: v })
+        });
+        if (res.ok) {
+          document.getElementById("fbStatus").textContent = "¡Enviado directamente a Yirehvillarreyna450@gmail.com!";
+          document.getElementById("fbText").value = "";
+          return;
+        }
+      } catch (e) {}
       navigator.clipboard?.writeText("[Oráculo Expresivo] " + v);
-      document.getElementById("fbStatus").textContent = "¡Reporte copiado al portapapeles para enviar al creador!";
+      window.open("mailto:Yirehvillarreyna450@gmail.com?subject=" + encodeURIComponent("[Oráculo Expresivo] " + state.fbKind) + "&body=" + encodeURIComponent(v), "_blank");
+      document.getElementById("fbStatus").textContent = "¡Preparado y copiado para enviar a Yirehvillarreyna450@gmail.com!";
       document.getElementById("fbText").value = "";
     };
     const syncLabels = () => {
