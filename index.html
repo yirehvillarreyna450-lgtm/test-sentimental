@@ -67,35 +67,76 @@
 <body>
   <div id="flashOverlay" class="flash-overlay"></div>
     <header>
-      <div class="brand">✦ ORÁCULO EXPRESIVO · «<span id="hdrName">M</span>»</div>
+      <div className="brand">✦ ORÁCULO EXPRESIVO · «<span id="hdrName">M</span>»</div>
       <nav>
-        <div id="navInicioBtn" role="button" tabindex="0" class="nav-pill active">Inicio</div>
-        <div id="navPersBtn" role="button" tabindex="0" class="nav-pill">Personalizar Personaje</div>
-        <div id="navTestBtn" role="button" tabindex="0" class="nav-pill">Tipo Test</div>
+        <div id="navInicioBtn" role="button" tabindex="0" class="nav-pill active">INICIO</div>
       </nav>
     </header>
     <div id="pageInicio">
-    <section id="bienvenida" className="hero">
-      <h1>Bienvenido a tu espacio sobre <span id="heroName">«M»</span></h1>
-      <div className="controls" style="margin-top:14px;">
-        <div id="openPersBtn" role="button" tabindex="0" class="btn primary">✦ Personalizar Personaje y Ver 6 Caras</div>
-        <div id="startDiagBtn" role="button" tabindex="0" class="btn primary">▶ Modo 1: Diagnóstico (15 Preguntas)</div>
-        <div id="startKnowBtn" role="button" tabindex="0" class="btn">⚡ Modo 2: ¿Qué tanto lo conoces? (15)</div>
-        <div id="startApegoBtn" role="button" tabindex="0" class="btn">🧭 Modo 3: Mapa de Tu Apego y Límites Sanos (15)</div>
-        <div id="startExpBtn" role="button" tabindex="0" class="btn primary">🏆 Modo 4: Termómetro de Experiencias y Logros</div>
-        <div id="homeShareBtn" role="button" tabindex="0" class="btn">📤 Compartir App</div>
-        <div id="homeWaBtn" role="button" tabindex="0" class="btn">💬 Compartir por WhatsApp</div>
-      </div>
+    <section id="bienvenida" className="hero" style="text-align:center;">
+      <h1>Descubre lo que hay detrás de <span id="heroName">«M»</span></h1>
+      <p style="margin:0 auto 12px;">Una experiencia para explorar emociones, recuerdos y conexiones.</p>
+      <div className="pill">4 EXPERIENCIAS DISPONIBLES</div>
     </section>
     <main>
-      <section id="buzon" class="card">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+        <div className="card">
+          <div style="color:var(--gold);font-weight:700;font-size:18px;">✦ 01</div>
+          <h2 style="color:#f8f5ec;font-size:18px;">Diagnóstico</h2>
+          <p style="color:var(--muted);font-size:13px;">15 preguntas para explorar emociones.</p>
+          <div><div id="startDiagBtn" role="button" tabindex="0" className="btn">Comenzar →</div></div>
+        </div>
+        <div className="card">
+          <div style="color:var(--gold);font-weight:700;font-size:18px;">⚡ 02</div>
+          <h2 style="color:#f8f5ec;font-size:18px;">¿Cuánto conoces?</h2>
+          <p style="color:var(--muted);font-size:13px;">Descubre cuánto sabes sobre <span class="target-inline">M</span>.</p>
+          <div><div id="startKnowBtn" role="button" tabindex="0" className="btn">Comenzar →</div></div>
+        </div>
+        <div className="card">
+          <div style="color:var(--gold);font-weight:700;font-size:18px;">◎ 03</div>
+          <h2 style="color:#f8f5ec;font-size:18px;">Mapa emocional</h2>
+          <p style="color:var(--muted);font-size:13px;">Apegos y límites sanos.</p>
+          <div><div id="startApegoBtn" role="button" tabindex="0" className="btn">Comenzar →</div></div>
+        </div>
+        <div className="card">
+          <div style="color:var(--gold);font-weight:700;font-size:18px;">♛ 04</div>
+          <h2 style="color:#f8f5ec;font-size:18px;">Experiencias</h2>
+          <p style="color:var(--muted);font-size:13px;">Un termómetro de vivencias y logros.</p>
+          <div><div id="startExpBtn" role="button" tabindex="0" className="btn">Comenzar →</div></div>
+        </div>
+      </div>
+      <section className="card">
+        <div class="controls" style="justify-content:space-between;">
+          <div>
+            <h2>Personalización Total del Personaje</h2>
+            <p style="color:var(--muted);font-size:13px;margin-top:4px;">Género Hombre o Mujer, abecedario español A–Z más Ñ, colores y cabello bien encajado.</p>
+          </div>
+          <div id="openPersBtn" role="button" tabindex="0" className="btn primary">Personalizar Personaje →</div>
+        </div>
+      </section>
+      <section className="card">
+        <div class="controls" style="justify-content:space-between;">
+          <div>
+            <h2>Compartir el Oráculo</h2>
+            <p style="color:var(--muted);font-size:13px;margin-top:4px;">Envía esta experiencia por WhatsApp o copia el enlace directo.</p>
+          </div>
+          <div class="controls">
+            <div id="homeWaBtn" role="button" tabindex="0" className="btn primary">WhatsApp →</div>
+            <div id="homeShareBtn" role="button" tabindex="0" className="btn">Copiar enlace →</div>
+          </div>
+        </div>
+      </section>
+      <section id="buzon" className="card">
         <div class="controls" style="justify-content: space-between;">
-          <h2>Buzón Directo de Sugerencias y Reporte de Errores</h2>
+          <div>
+            <h2>Buzón de sugerencias</h2>
+            <p style="color:var(--muted);font-size:13px;margin-top:4px;">¿Tienes alguna idea para mejorar el Oráculo?</p>
+          </div>
           <div id="fbTypeBtn" role="button" tabindex="0" class="chip-btn">Tipo: Sugerencia</div>
         </div>
         <textarea id="fbText" class="fb-area" rows="3" placeholder="Escribe aquí tu sugerencia o el error detectado…"></textarea>
         <div class="controls">
-          <div id="fbSendBtn" role="button" tabindex="0" class="btn primary">Enviar Mensaje al Creador</div>
+          <div id="fbSendBtn" role="button" tabindex="0" class="btn primary">Enviar Mensaje →</div>
           <span id="fbStatus" style="font-size:12px;color:var(--muted);"></span>
         </div>
       </section>
@@ -526,11 +567,11 @@
       document.getElementById("pageInicio").style.display = state.screen === "inicio" ? "block" : "none";
       document.getElementById("pagePersonalizar").style.display = state.screen === "personalizar" ? "block" : "none";
       document.getElementById("pageTest").style.display = state.screen === "test" ? "block" : "none";
-      document.getElementById("navInicioBtn").className = "nav-pill" + (state.screen === "inicio" ? " active" : "");
-      document.getElementById("navPersBtn").className = "nav-pill" + (state.screen === "personalizar" ? " active" : "");
-      document.getElementById("navTestBtn").className = "nav-pill" + (state.screen === "test" ? " active" : "");
+      const navInicio = document.getElementById("navInicioBtn");
+      if (navInicio) navInicio.className = "nav-pill" + (state.screen === "inicio" ? " active" : "");
       document.getElementById("hdrName").textContent = state.name;
       document.getElementById("heroName").textContent = "«" + state.name + "»";
+      document.querySelectorAll(".target-inline").forEach(el => { el.textContent = state.name; });
       document.getElementById("cloudBox").textContent = state.name.slice(0, 12);
       document.getElementById("toggleModeBtn").textContent = state.mode === "diagnostico" ? "Cambiar a ¿Qué tanto lo conoces?" : state.mode === "conoces" ? "Cambiar a Mapa de Tu Apego y Límites Sanos" : state.mode === "apego" ? "Cambiar a Termómetro de Experiencias y Logros" : "Volver a Diagnóstico";
       document.getElementById("sideArrowBtn").textContent = "›";
@@ -676,7 +717,8 @@
     const OUTFIT_LIST = [["obsidiana","Obsidiana"],["esmeralda","Esmeralda"],["carmesi","Carmesí"],["zafiro","Zafiro"],["amatista","Amatista"],["marfil","Marfil"]];
     const toggleMode = () => { state.mode = state.mode === "diagnostico" ? "conoces" : state.mode === "conoces" ? "apego" : state.mode === "apego" ? "experiencias" : "diagnostico"; state.modeChosen = true; state.step = 0; state.scores = []; state.lastKind = ""; render(); };
     document.getElementById("navInicioBtn").onclick = () => { state.screen = "inicio"; render(); window.scrollTo(0, 0); };
-    document.getElementById("navPersBtn").onclick = () => { state.screen = "personalizar"; playTone(3); render(); window.scrollTo(0, 0); };
+    const navPersEl = document.getElementById("navPersBtn");
+    if (navPersEl) navPersEl.onclick = () => { state.screen = "personalizar"; playTone(3); render(); window.scrollTo(0, 0); };
     document.getElementById("openPersBtn").onclick = () => { state.screen = "personalizar"; playTone(3); render(); window.scrollTo(0, 0); };
     document.getElementById("backFromPersBtn").onclick = () => { state.screen = "inicio"; render(); window.scrollTo(0, 0); };
     document.getElementById("prevFace1").onclick = () => { state.expr = "disgust"; playTone(0); render(); };
@@ -685,7 +727,8 @@
     document.getElementById("prevFace4").onclick = () => { state.expr = "sorpresa"; playTone(3); render(); };
     document.getElementById("prevFace5").onclick = () => { state.expr = "misterio"; playTone(4); render(); };
     document.getElementById("prevFace6").onclick = () => { state.expr = "dependence"; playTone(4); render(); };
-    document.getElementById("navTestBtn").onclick = () => {
+    const navTestEl = document.getElementById("navTestBtn");
+    if (navTestEl) navTestEl.onclick = () => {
       if (!state.modeChosen) {
         alert("Elige primero en la Página 1 de Inicio el modo de juego que deseas iniciar.");
         return;
