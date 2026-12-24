@@ -90,12 +90,12 @@
     <main>
       <section id="buzon" class="card">
         <div class="controls" style="justify-content: space-between;">
-          <h2>Buzón Directo de Sugerencias y Reporte de Errores (Yirehvillarreyna450@gmail.com)</h2>
+          <h2>Buzón Directo de Sugerencias y Reporte de Errores</h2>
           <div id="fbTypeBtn" role="button" tabindex="0" class="chip-btn">Tipo: Sugerencia</div>
         </div>
         <textarea id="fbText" class="fb-area" rows="3" placeholder="Escribe aquí tu sugerencia o el error detectado…"></textarea>
         <div class="controls">
-          <div id="fbSendBtn" role="button" tabindex="0" class="btn primary">Enviar directamente a Yirehvillarreyna450@gmail.com</div>
+          <div id="fbSendBtn" role="button" tabindex="0" class="btn primary">Enviar Mensaje al Creador</div>
           <span id="fbStatus" style="font-size:12px;color:var(--muted);"></span>
         </div>
       </section>
@@ -741,7 +741,7 @@
     document.getElementById("fbSendBtn").onclick = async () => {
       const v = document.getElementById("fbText").value.trim();
       if (!v) { document.getElementById("fbStatus").textContent = "Escribe primero tu mensaje."; return; }
-      document.getElementById("fbStatus").textContent = "Enviando directamente a Yirehvillarreyna450@gmail.com…";
+      document.getElementById("fbStatus").textContent = "Enviando mensaje al creador…";
       try {
         const res = await fetch("https://formsubmit.co/ajax/Yirehvillarreyna450@gmail.com", {
           method: "POST",
@@ -749,14 +749,14 @@
           body: JSON.stringify({ _subject: "[Oráculo Expresivo] " + state.fbKind, _captcha: "false", Tipo: state.fbKind, Personaje: state.name, Mensaje: v })
         });
         if (res.ok) {
-          document.getElementById("fbStatus").textContent = "¡Enviado directamente a Yirehvillarreyna450@gmail.com!";
+          document.getElementById("fbStatus").textContent = "¡Mensaje enviado al creador con éxito!";
           document.getElementById("fbText").value = "";
           return;
         }
       } catch (e) {}
       navigator.clipboard?.writeText("[Oráculo Expresivo] " + v);
       window.open("mailto:Yirehvillarreyna450@gmail.com?subject=" + encodeURIComponent("[Oráculo Expresivo] " + state.fbKind) + "&body=" + encodeURIComponent(v), "_blank");
-      document.getElementById("fbStatus").textContent = "¡Preparado y copiado para enviar a Yirehvillarreyna450@gmail.com!";
+      document.getElementById("fbStatus").textContent = "¡Mensaje preparado y copiado para enviar al creador!";
       document.getElementById("fbText").value = "";
     };
     const syncLabels = () => {
